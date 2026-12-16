@@ -82,7 +82,7 @@ function render() {
     const first = block.days[0].number;
     const last = block.days.at(-1)?.number;
     const period = plan.isDemo ? 'los dos días de muestra' : 'los días ' + first + ' a ' + last;
-    intro.append(node('p', 'Cantidades para ' + period + '. Ajusta la compra según lo que tengas en casa y los tamaños de los paquetes.'));
+    intro.append(node('p', 'Compra sugerida para ' + period + '. Revisa lo que tienes en casa y usa las porciones de cada receta al cocinar.'));
     const grid = node('div', undefined, 'shopping');
     for (const group of block.shoppingGroups.filter(group => group.items.length)) {
       const card = node('article', undefined, 'purchase');

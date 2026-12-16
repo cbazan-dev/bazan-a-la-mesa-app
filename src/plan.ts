@@ -1,4 +1,5 @@
 import rawMenu from '@menu';
+import { shoppingAmount } from './shopping';
 
 type Ingredient = { ingredient: string; measure: string; referenceQuantity: number };
 type Addition = { recipeId: string; name: string; ingredient: Ingredient & { proteinG: number }; instruction: string };
@@ -70,18 +71,6 @@ const ingredientNames: Record<string, string> = {
 
 export function ingredientName(key: string) {
   return ingredientNames[key] ?? menu.catalog[key].name;
-}
-
-function shoppingAmount(key: string, amount: number) {
-  if (['pollo', 'res', 'pescado', 'cerdo', 'camaron', 'arroz', 'lentejas', 'frijoles', 'garbanzos', 'guandu', 'name', 'yuca'].includes(key)) {
-    return 'aprox. ' + format(amount / 453.592) + ' lb';
-  }
-  if (key === 'atun' || key === 'sardina') return format(amount / (key === 'atun' ? 120 : 106)) + ' lata(s) chicas';
-  if (key === 'huevo') return format(amount) + ' huevo(s)';
-  if (key === 'bollo') return format(amount) + ' bollo(s)';
-  if (key === 'pan') return format(amount) + ' rebanada(s)';
-  if (['sal', 'oregano', 'canela'].includes(key)) return 'tener en casa';
-  return format(Math.round(amount)) + ' ' + menu.catalog[key].unit;
 }
 
 export function summaryLine(day: Plan['blocks'][number]['days'][number], plan: Plan) {

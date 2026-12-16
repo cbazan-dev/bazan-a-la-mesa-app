@@ -169,7 +169,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     heading('Cómo usar tu menú');
     text('Abre una semana para ver sus comidas y la lista del súper. En el menú, toca el nombre de un plato para ir a su receta.');
     y -= 18;
-    text('Usa una taza de 240 ml, una cucharada de 15 ml y una cucharadita de 5 ml. Las compras indican cuánto usarás en las recetas.');
+    text('Usa una taza de 240 ml, una cucharada de 15 ml y una cucharadita de 5 ml. Consulta las cantidades de cada receta cuando vayas a cocinar.');
     y -= 18;
     text('La proteína es estimada. El cálculo usa 1,5 g por kilo como referencia y muestra cuánto falta si las porciones de prueba quedan cortas.');
     y -= 25;
@@ -227,7 +227,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     }
     shoppingPage();
     destinations.set('shopping-' + block.number, page);
-    text('Cantidades para preparar el menú, con tus añadidos incluidos.');
+    text('Compra sugerida. Revisa lo que tienes en casa y usa las porciones de cada receta al cocinar.');
     y -= 22;
     for (const group of block.shoppingGroups) {
       if (!group.items.length) continue;
