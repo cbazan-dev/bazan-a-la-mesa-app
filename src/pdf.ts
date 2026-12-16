@@ -20,7 +20,8 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const blue = rgb(18 / 255, 58 / 255, 150 / 255);
   const cream = rgb(1, 244 / 255, 223 / 255);
   const orange = rgb(1, 118 / 255, 43 / 255);
-  const muted = rgb(.22, .29, .44);
+  const ink = rgb(31 / 255, 46 / 255, 72 / 255);
+  const muted = rgb(70 / 255, 85 / 255, 112 / 255);
 
   const logo = await pdf.embedPng(brandLogo);
   await logo.embed();
@@ -36,7 +37,14 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   pdf.context.assign(logo.ref, tintedLogo);
 
   let page = pdf.addPage([612, 792]);
-  let y = 708;
+  const left = 50;
+  const right = 562;
+  const bottom = 67;
+  const gutter = 26;
+  const columnWidth = (right - left - gutter) / 2;
+  const bodySize = 15;
+  const leading = 21;
+  let y = 703;
   const logoScale = (width: number) => logo.scale(width / logo.width);
 
   function centered(text: string, baseline: number, size: number, font: typeof bold, color: typeof blue) {
@@ -70,80 +78,161 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     page.drawRectangle({ x: 50, y: 47, width: 512, height: 1, color: cream });
     const pageNumber = String(pdf.getPageCount());
     page.drawText(pageNumber, { x: 562 - bold.widthOfTextAtSize(pageNumber, 10), y: 29, size: 10, font: bold, color: blue });
-    y = 708;
-    line(label, { size: 12, font: bold, color: muted });
-    y -= 7;
+    y = 703;
+    text(label, { size: 12, font: bold, color: blue, advance: 28 });
   }
 
-  function line(value: string, { size = 13, font = regular, color = blue } = {}) {
-    const words = pdfText(value).split(/\s+/);
+  function wrap(value: string, width: number, size: number, font = regular) {
+    const rows: string[] = [];
     let row = '';
-    for (const word of words) {
+    for (const word of pdfText(value).split(/\s+/)) {
       const candidate = row ? row + ' ' + word : word;
-      if (row && font.widthOfTextAtSize(candidate, size) > 512) {
-        draw(row);
+      if (row && font.widthOfTextAtSize(candidate, size) > width) {
+        rows.push(row);
         row = word;
       } else row = candidate;
     }
-    if (row) draw(row);
+    if (row) rows.push(row);
+    return rows;
+  }
 
-    function draw(text: string) {
-      if (y < 56) throw new Error('Página demasiado larga para el diseño: ' + text);
-      page.drawText(text, { x: 50, y, size, font, color });
-      y -= size + 6;
-    }
+  function drawLines(rows: string[], x: number, baseline: number, size: number, advance: number, font = regular, color = ink) {
+    rows.forEach((row, index) => page.drawText(row, { x, y: baseline - index * advance, size, font, color }));
+  }
+
+  function text(value: string, { size = bodySize, font = regular, color = ink, advance = leading } = {}) {
+    const rows = wrap(value, right - left, size, font);
+    drawLines(rows, left, y, size, advance, font, color);
+    y -= rows.length * advance;
+  }
+
+  function heading(title: string) {
+    text(title, { size: 30, font: bold, color: blue, advance: 36 });
   }
 
   function section(title: string) {
-    y -= 11;
-    line(title, { size: 15, font: bold });
+    text(title, { size: 19, font: bold, color: blue, advance: 31 });
+  }
+
+  function paleDivider() {
+    page.drawRectangle({ x: left, y: y + 7, width: right - left, height: 1, color: cream });
+    y -= 21;
+  }
+
+  type ListedItem = { name: string; amount: string };
+  const shortIngredients: Record<string, string> = {
+    tortillaWrap: 'Tortilla de harina',
+    pollo: 'Pechuga sin piel ni hueso',
+  };
+
+  // Read each row from left to right. Keep the ingredient and its quantity together.
+  function items(entries: ListedItem[], onPage: () => void) {
+    const size = 14.5;
+    const lineHeight = 18;
+    const itemWidth = columnWidth - 15;
+    for (let index = 0; index < entries.length; index += 2) {
+      const row = entries.slice(index, index + 2).map(item => {
+        const name = wrap(item.name, itemWidth, size, bold);
+        const amount = wrap(item.amount, itemWidth, size);
+        const nameWidth = bold.widthOfTextAtSize(name[0], size);
+        const fitsInline = name.length === 1 && amount.length === 1
+          && nameWidth + 11 + regular.widthOfTextAtSize(amount[0], size) <= itemWidth;
+        return { name, amount, nameWidth, fitsInline };
+      });
+      const height = Math.max(...row.map(item => item.fitsInline ? 1 : item.name.length + item.amount.length)) * lineHeight + 9;
+      if (y - height < bottom) onPage();
+      row.forEach((item, i) => {
+        const x = left + i * (columnWidth + gutter);
+        page.drawRectangle({ x, y: y + 4, width: 7, height: 2, color: orange });
+        drawLines(item.name, x + 15, y, size, lineHeight, bold, ink);
+        const amountX = item.fitsInline ? x + 26 + item.nameWidth : x + 15;
+        const amountY = item.fitsInline ? y : y - item.name.length * lineHeight;
+        drawLines(item.amount, amountX, amountY, size, lineHeight, regular, muted);
+      });
+      y -= height;
+    }
   }
 
   cover();
-  start(plan.isDemo ? 'MENÚ DE MUESTRA · 1 PERSONA' : 'MENÚ SEMANAL · 1 PERSONA');
-  line(plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana', { size: 31, font: bold });
-  page.drawRectangle({ x: 50, y: y - 17, width: 512, height: 31, color: cream });
-  page.drawRectangle({ x: 50, y: y - 17, width: 3, height: 31, color: orange });
-  y -= 5;
-  page.drawText(format(plan.weight) + ' kg  |  Referencia diaria de ' + format(plan.target) + ' g', { x: 62, y, size: 15, font: bold, color: blue });
-  y -= 21;
-  y -= 13;
-  line('Tu menú incluye las porciones ajustadas. La proteína es estimada.');
+  const menuTitle = plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana';
+  function menuPage(continued = false) {
+    start(continued ? 'MENÚ · CONTINUACIÓN' : 'MENÚ · 1 PERSONA');
+    heading(menuTitle);
+  }
+  menuPage();
+  page.drawRectangle({ x: left, y: y - 12, width: right - left, height: 34, color: cream });
+  page.drawRectangle({ x: left, y: y - 12, width: 3, height: 34, color: orange });
+  page.drawText('Referencia diaria de proteína · ' + format(plan.target) + ' g', { x: left + 14, y, size: 15, font: bold, color: blue });
+  y -= 50;
   for (const day of plan.week) {
-    y -= 12;
-    line('Día ' + day.number + ' · ' + format(day.total) + ' g estimados' + (day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ''), { font: bold });
-    line(day.recipes.map(recipe => recipe.name).join(' · '), { size: 12, color: muted });
+    const meals = day.recipes.map(recipe => recipe.meal + ' · ' + recipe.name);
+    const height = 71 + meals.reduce((sum, meal) => sum + wrap(meal, right - left, bodySize).length * leading, 0);
+    if (y - height < bottom) menuPage(true);
+    text('Día ' + day.number, { size: 21, font: bold, color: blue, advance: 26 });
+    text(format(day.total) + ' g estimados' + (day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ''), { color: muted, advance: 24 });
+    meals.forEach(meal => text(meal));
+    paleDivider();
   }
 
-  start('LISTA DE COMPRAS');
-  line(plan.isDemo ? 'Mi súper de la muestra' : 'Mi súper de la semana', { size: 28, font: bold });
-  line('Cantidades para usar en las recetas, con tus añadidos incluidos.');
-  line('Ajusta la compra a lo que ya tienes y a los tamaños de los paquetes.');
+  function shoppingPage(continued = false) {
+    start(continued ? 'LISTA DE COMPRAS · CONTINUACIÓN' : 'LISTA DE COMPRAS');
+    heading(plan.isDemo ? 'Mi súper de la muestra' : 'Mi súper de la semana');
+  }
+  shoppingPage();
+  text('Cantidades para preparar el menú, con tus añadidos incluidos.');
+  y -= 22;
   for (const group of plan.shoppingGroups) {
-    if (y < 100) start('LISTA DE COMPRAS · CONTINUACIÓN');
+    if (!group.items.length) continue;
+    if (y < bottom + 112) shoppingPage(true);
     section(group.name);
-    for (const item of group.items) {
-      if (y < 76) {
-        start('LISTA DE COMPRAS · CONTINUACIÓN');
-        section(group.name);
-      }
-      line(item.name + ' · ' + item.amount);
-    }
+    items(group.items, () => { shoppingPage(true); section(group.name); });
+    y -= 22;
   }
 
   for (const day of plan.week) {
     for (const recipe of day.recipes) {
-      start('DÍA ' + day.number + ' · ' + recipe.meal.toUpperCase());
-      line(recipe.name, { size: 27, font: bold });
-      line(recipe.time + ' aprox. · 1 porción', { color: muted });
-      section('Ingredientes');
-      for (const item of recipe.ingredients) line(ingredientName(item.ingredient) + ' · ' + item.measure);
-      for (const item of recipe.extras) line('Añade ' + item.name, { font: bold });
+      function recipePage(continued = false) {
+        const label = 'DÍA ' + day.number + ' · ' + recipe.meal.toUpperCase();
+        start(continued ? label + ' · CONTINUACIÓN' : label);
+        heading(recipe.name);
+      }
+
+      function recipeItems(title: string, entries: ListedItem[]) {
+        if (y < bottom + 112) recipePage(true);
+        section(title);
+        items(entries, () => { recipePage(true); section(title); });
+        y -= 15;
+      }
+
+      recipePage();
+      text(recipe.time + ' aprox. · 1 porción', { color: muted });
+      y -= 17;
+      recipeItems('Ingredientes', recipe.ingredients.map(item => ({
+        name: shortIngredients[item.ingredient] ?? ingredientName(item.ingredient), amount: item.measure,
+      })));
+      const steps = recipe.steps.map(step => wrap(step, right - left - 34, bodySize));
+      const totalStepsHeight = 31 + steps.reduce((sum, rows) => sum + rows.length * leading + 11, 0);
+      if (y - totalStepsHeight < bottom) recipePage(true);
       section('Preparación');
-      recipe.steps.forEach((step, index) => line((index + 1) + '. ' + step));
-      if (recipe.extras.length) {
-        section('Para tus añadidos');
-        recipe.extras.forEach(item => line(item.instruction));
+      steps.forEach((rows, index) => {
+        const height = rows.length * leading + 11;
+        if (y - height < bottom) { recipePage(true); section('Preparación'); }
+        page.drawRectangle({ x: left, y: y - 5, width: 23, height: 23, color: cream });
+        const numeral = String(index + 1);
+        page.drawText(numeral, { x: left + (23 - bold.widthOfTextAtSize(numeral, 12)) / 2, y: y + 1, size: 12, font: bold, color: blue });
+        drawLines(rows, left + 34, y, bodySize, leading);
+        y -= height;
+      });
+      if (!recipe.extras.length) continue;
+      y -= 8;
+      for (const [index, item] of recipe.extras.entries()) {
+        const rows = wrap(item.name, right - left, bodySize, bold).length + wrap(item.instruction, right - left, bodySize).length;
+        const continued = y - rows * leading - 40 < bottom;
+        if (continued) recipePage(true);
+        if (index === 0 || continued) section('Si ajustaste tu menú');
+        text(item.name, { font: bold });
+        text(item.instruction);
+        y -= 12;
       }
     }
   }
