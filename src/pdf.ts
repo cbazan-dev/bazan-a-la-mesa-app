@@ -1,5 +1,5 @@
 import {
-  PDFDocument, PDFHexString, PDFName, PDFStream, StandardFonts, rgb,
+  PDFDocument, PDFHexString, PDFName, PDFStream, StandardFonts, rgb, type PDFPage,
 } from 'pdf-lib';
 import { format, ingredientName, product, type Plan } from './plan';
 
@@ -46,6 +46,8 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const leading = 21;
   let y = 703;
   const logoScale = (width: number) => logo.scale(width / logo.width);
+  const destinations = new Map<string, PDFPage>();
+  const links: { source: PDFPage; target: string; top: number; bottom: number }[] = [];
 
   function centered(text: string, baseline: number, size: number, font: typeof bold, color: typeof blue) {
     page.drawText(text, { x: (612 - font.widthOfTextAtSize(text, size)) / 2, y: baseline, size, font, color });
@@ -57,8 +59,10 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     page.drawImage(logo, { x: (612 - largeLogo.width) / 2, y: 499, ...largeLogo });
     page.drawRectangle({ x: 283, y: 503, width: 46, height: 4, color: orange });
     centered('COME BIEN', 431, 46, coverFont, blue);
-    centered('TODA LA SEMANA', 373, 46, coverFont, blue);
-    centered(plan.isDemo ? 'Muestra de 2 días para una persona' : '7 días de comida casera para una persona', 304, 17, regular, blue);
+    centered(plan.isMonthly ? 'TODO EL MES' : 'TODA LA SEMANA', 373, 46, coverFont, blue);
+    const period = plan.isMonthly ? '30 días de comida casera para una persona'
+      : plan.isDemo ? 'Muestra de 2 días para una persona' : '7 días de comida casera para una persona';
+    centered(period, 304, 17, regular, blue);
     centered('Menú, recetas y lista del súper', 277, 15, regular, blue);
 
     page.drawRectangle({ x: 0, y: 0, width: 612, height: 154, color: blue });
@@ -104,6 +108,12 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     const rows = wrap(value, right - left, size, font);
     drawLines(rows, left, y, size, advance, font, color);
     y -= rows.length * advance;
+  }
+
+  function linkedText(value: string, target: string, font = regular) {
+    const top = y + 13;
+    text(value, { font, color: blue });
+    links.push({ source: page, target, top, bottom: y + leading - 4 });
   }
 
   function heading(title: string) {
@@ -154,45 +164,103 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   }
 
   cover();
-  const menuTitle = plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana';
-  function menuPage(continued = false) {
-    start(continued ? 'MENÚ · CONTINUACIÓN' : 'MENÚ · 1 PERSONA');
-    heading(menuTitle);
-  }
-  menuPage();
-  page.drawRectangle({ x: left, y: y - 12, width: right - left, height: 34, color: cream });
-  page.drawRectangle({ x: left, y: y - 12, width: 3, height: 34, color: orange });
-  page.drawText('Referencia diaria de proteína · ' + format(plan.target) + ' g', { x: left + 14, y, size: 15, font: bold, color: blue });
-  y -= 50;
-  for (const day of plan.week) {
-    const meals = day.recipes.map(recipe => recipe.meal + ' · ' + recipe.name);
-    const height = 71 + meals.reduce((sum, meal) => sum + wrap(meal, right - left, bodySize).length * leading, 0);
-    if (y - height < bottom) menuPage(true);
-    text('Día ' + day.number, { size: 21, font: bold, color: blue, advance: 26 });
-    text(format(day.total) + ' g estimados' + (day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ''), { color: muted, advance: 24 });
-    meals.forEach(meal => text(meal));
-    paleDivider();
+  if (plan.isMonthly) {
+    start('GUÍA MENSUAL · 1 PERSONA');
+    heading('Cómo usar tu menú');
+    text('Abre una semana para ver sus comidas y la lista del súper. En el menú, toca el nombre de un plato para ir a su receta.');
+    y -= 18;
+    text('Usa una taza de 240 ml, una cucharada de 15 ml y una cucharadita de 5 ml. Las compras indican cuánto usarás en las recetas.');
+    y -= 18;
+    text('La proteína es estimada. El cálculo usa 1,5 g por kilo como referencia y muestra cuánto falta si las porciones de prueba quedan cortas.');
+    y -= 25;
+    for (const block of plan.blocks) {
+      const first = block.days[0].number;
+      const last = block.days[block.days.length - 1].number;
+      linkedText(block.label, 'menu-' + block.number, bold);
+      linkedText('Lista del súper · días ' + first + ' a ' + last, 'shopping-' + block.number);
+      y -= 13;
+    }
+    linkedText('Preparar los añadidos de proteína', 'extras');
+    linkedText('Fichas de recetas', 'recipes');
   }
 
-  function shoppingPage(continued = false) {
-    start(continued ? 'LISTA DE COMPRAS · CONTINUACIÓN' : 'LISTA DE COMPRAS');
-    heading(plan.isDemo ? 'Mi súper de la muestra' : 'Mi súper de la semana');
-  }
-  shoppingPage();
-  text('Cantidades para preparar el menú, con tus añadidos incluidos.');
-  y -= 22;
-  for (const group of plan.shoppingGroups) {
-    if (!group.items.length) continue;
-    if (y < bottom + 112) shoppingPage(true);
-    section(group.name);
-    items(group.items, () => { shoppingPage(true); section(group.name); });
+  const recipeIndex = new Map<string, {day: number; recipe: Plan['blocks'][number]['days'][number]['recipes'][number]}>();
+  const extraIndex = new Map<string, string>();
+  for (const block of plan.blocks) {
+    const menuTitle = plan.isMonthly ? block.label : plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana';
+    function menuPage(continued = false) {
+      start(continued ? 'MENÚ · CONTINUACIÓN' : 'MENÚ · 1 PERSONA');
+      heading(menuTitle);
+    }
+    menuPage();
+    destinations.set('menu-' + block.number, page);
+    page.drawRectangle({ x: left, y: y - 12, width: right - left, height: 34, color: cream });
+    page.drawRectangle({ x: left, y: y - 12, width: 3, height: 34, color: orange });
+    page.drawText('Referencia diaria de proteína · ' + format(plan.target) + ' g', { x: left + 14, y, size: 15, font: bold, color: blue });
+    y -= 50;
+    for (const day of block.days) {
+      const meals = day.recipes.map(recipe => ({
+        recipe,
+        name: recipe.meal + ' · ' + recipe.name,
+        extra: plan.isMonthly && recipe.extras.length
+          ? 'Añade ' + recipe.extras.map(item => item.name).join(' y ') : '',
+      }));
+      const height = 71 + meals.reduce((sum, meal) => sum
+        + wrap(meal.name, right - left, bodySize).length * leading
+        + (meal.extra ? wrap(meal.extra, right - left, 13).length * 18 : 0), 0);
+      if (y - height < bottom) menuPage(true);
+      text('Día ' + day.number + (plan.isMonthly ? ' · ' + day.cost : ''), { size: 20, font: bold, color: blue, advance: 26 });
+      text(format(day.total) + ' g estimados' + (day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ''), { color: muted, advance: 24 });
+      for (const {recipe, name, extra} of meals) {
+        if (plan.isMonthly) linkedText(name, recipe.id);
+        else text(name);
+        if (extra) text(extra, { size: 13, color: muted, advance: 18 });
+        if (!recipeIndex.has(recipe.id)) recipeIndex.set(recipe.id, {day: day.number, recipe});
+        for (const addition of recipe.extras) extraIndex.set(addition.ingredient.ingredient, addition.instruction);
+      }
+      paleDivider();
+    }
+
+    function shoppingPage(continued = false) {
+      start(continued ? 'LISTA DE COMPRAS · CONTINUACIÓN' : 'LISTA DE COMPRAS');
+      heading(plan.isMonthly ? 'Mi súper · ' + block.label : plan.isDemo ? 'Mi súper de la muestra' : 'Mi súper de la semana');
+    }
+    shoppingPage();
+    destinations.set('shopping-' + block.number, page);
+    text('Cantidades para preparar el menú, con tus añadidos incluidos.');
     y -= 22;
+    for (const group of block.shoppingGroups) {
+      if (!group.items.length) continue;
+      if (y < bottom + 112) shoppingPage(true);
+      section(group.name);
+      items(group.items, () => { shoppingPage(true); section(group.name); });
+      y -= 22;
+    }
   }
 
-  for (const day of plan.week) {
-    for (const recipe of day.recipes) {
+  if (plan.isMonthly) {
+    start('AJUSTES DE PORCIONES');
+    heading('Cómo preparar los añadidos');
+    destinations.set('extras', page);
+    text('En cada comida del menú aparece la cantidad que corresponde al peso elegido.');
+    y -= 23;
+    if (!extraIndex.size) text('Este menú no necesita añadidos con el peso elegido.');
+    for (const [key, instruction] of extraIndex) {
+      section(ingredientName(key));
+      text(instruction);
+      y -= 20;
+    }
+  }
+
+  const recipeEntries = [...recipeIndex.values()];
+  if (plan.isMonthly) {
+    const order = 'DAC';
+    recipeEntries.sort((a, b) => order.indexOf(a.recipe.id[0]) - order.indexOf(b.recipe.id[0])
+      || a.recipe.id.localeCompare(b.recipe.id));
+  }
+  for (const {day, recipe} of recipeEntries) {
       function recipePage(continued = false) {
-        const label = 'DÍA ' + day.number + ' · ' + recipe.meal.toUpperCase();
+        const label = (plan.isMonthly ? recipe.id : 'DÍA ' + day) + ' · ' + recipe.meal.toUpperCase();
         start(continued ? label + ' · CONTINUACIÓN' : label);
         heading(recipe.name);
       }
@@ -205,6 +273,8 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
       }
 
       recipePage();
+      if (!destinations.has('recipes')) destinations.set('recipes', page);
+      destinations.set(recipe.id, page);
       text(recipe.time + ' aprox. · 1 porción', { color: muted });
       y -= 17;
       recipeItems('Ingredientes', recipe.ingredients.map(item => ({
@@ -223,7 +293,13 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
         drawLines(rows, left + 34, y, bodySize, leading);
         y -= height;
       });
-      if (!recipe.extras.length) continue;
+      if (recipe.tip) {
+        const height = 40 + wrap(recipe.tip, right - left, bodySize).length * leading;
+        if (y - height < bottom) recipePage(true);
+        section('Consejo');
+        text(recipe.tip);
+      }
+      if (plan.isMonthly || !recipe.extras.length) continue;
       y -= 8;
       for (const [index, item] of recipe.extras.entries()) {
         const rows = wrap(item.name, right - left, bodySize, bold).length + wrap(item.instruction, right - left, bodySize).length;
@@ -234,7 +310,14 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
         text(item.instruction);
         y -= 12;
       }
-    }
+  }
+  for (const link of links) {
+    const target = destinations.get(link.target);
+    if (!target) throw new Error('Falta una página enlazada del menú.');
+    link.source.node.addAnnot(pdf.context.register(pdf.context.obj({
+      Type: 'Annot', Subtype: 'Link', Rect: [left, link.bottom, right, link.top],
+      Border: [0, 0, 0], Dest: [target.ref, PDFName.of('Fit')],
+    })));
   }
   return pdf.save();
 }

@@ -14,7 +14,7 @@
       <div>
         <p id="demo-label" class="demo-label" hidden>Demo · 2 días de muestra</p>
         <h1>Come bien toda la semana.</h1>
-        <p>Organiza tu súper y llévate las recetas en PDF.</p>
+        <p id="menu-intro">Organiza tu súper y llévate las recetas en PDF.</p>
       </div>
       <form id="weight-form">
         <label for="weight">Tu peso en kilos</label>
@@ -33,7 +33,8 @@
     <button class="download" type="button" id="download">Descargar mi PDF ↓</button>
     <div id="notice" role="status" hidden></div>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Menú semanal y lista de compras"></nav>
+  <nav class="tabs weeks" id="weeks" aria-label="Semanas del menú" hidden></nav>
+  <nav class="tabs" id="tabs" aria-label="Días y lista de compras"></nav>
   <section id="content" aria-labelledby="view-heading" aria-live="polite"><h2 id="view-heading">Menú</h2></section>
   <details class="calculation">
     <summary>Cómo se calcula</summary>

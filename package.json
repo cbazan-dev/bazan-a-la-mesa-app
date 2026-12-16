@@ -5,11 +5,13 @@
   "type": "module",
   "engines": { "node": ">=22.12.0" },
   "scripts": {
-    "dev": "vite --mode pilot",
+    "dev": "vite --mode month",
     "dev:demo": "vite --mode demo",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build --mode demo",
     "build:pilot": "npm run check && vite build --mode pilot --outDir dist-pilot",
+    "build:month": "npm run check && vite build --mode month --outDir dist-month",
+    "build:review": "npm run check && vite build --mode month-review --outDir dist-review && node scripts/export-review.mjs",
     "preview": "vite preview"
   },
   "dependencies": { "pdf-lib": "1.17.1" },

@@ -2,17 +2,21 @@ import rawMenu from '@menu';
 
 type Ingredient = { ingredient: string; measure: string; referenceQuantity: number };
 type Addition = { recipeId: string; name: string; ingredient: Ingredient & { proteinG: number }; instruction: string };
-type Recipe = { name: string; time: string; ingredients: Ingredient[]; steps: string[] };
+type Recipe = { name: string; time: string; ingredients: Ingredient[]; steps: string[]; tip?: string };
 type CatalogEntry = { name: string; unit: string; group: string };
 type Menu = {
   isDemo: boolean;
-  days: { day: number; cost: string; base: number; ids: string[]; examples: { addedG: number; additions: Addition[] }[] }[];
+  days: {
+    day: number; block?: number; cost: string; base: number; ids: string[];
+    examples: { addedG: number; additions: Addition[] }[];
+  }[];
   recipes: Record<string, Recipe>;
   catalog: Record<string, CatalogEntry>;
 };
 
 export const menu: Menu = rawMenu;
-export const product = 'Come bien toda la semana';
+export const isMonthly = menu.days.length === 30;
+export const product = isMonthly ? 'Come bien todo el mes' : 'Come bien toda la semana';
 const meals = ['Desayuno', 'Almuerzo', 'Cena'];
 const groups = ['Proteínas y lácteos', 'Cereales y menestras', 'Vegetales frutas y tubérculos', 'Despensa'];
 const groupNames: Record<string, string> = { 'Vegetales frutas y tubérculos': 'Frutas, vegetales y raíces' };
@@ -22,8 +26,11 @@ export const format = (value: number) => numberFormat.format(value);
 
 export function makePlan(weight: number) {
   const target = weight * 1.5;
-  const shopping = new Map<string, number>();
-  const week = menu.days.map(day => {
+  const shoppingByBlock = new Map<number, Map<string, number>>();
+  const days = menu.days.map(day => {
+    const block = day.block ?? 1;
+    const shopping = shoppingByBlock.get(block) ?? new Map<string, number>();
+    shoppingByBlock.set(block, shopping);
     const options = [...day.examples].sort((a, b) => a.addedG - b.addedG);
     const selected = options.find(option => day.base + option.addedG + 1e-9 >= target) ?? options.at(-1);
     const additions = day.base >= target ? [] : selected?.additions ?? [];
@@ -35,17 +42,23 @@ export function makePlan(weight: number) {
         const key = item.ingredient;
         if (key !== 'agua') shopping.set(key, (shopping.get(key) ?? 0) + item.referenceQuantity);
       }
-      return { ...recipe, meal: meals[index], extras };
+      return { ...recipe, id, meal: meals[index], extras };
     });
-    return { number: day.day, cost: day.cost, total, missing: Math.max(0, Math.ceil((target - total - 1e-9) * 10) / 10), recipes };
+    return { number: day.day, block, cost: day.cost, total, missing: Math.max(0, Math.ceil((target - total - 1e-9) * 10) / 10), recipes };
   });
-  const shoppingGroups = groups.map(group => ({
+  const blocks = [...shoppingByBlock].map(([number, shopping]) => {
+    const blockDays = days.filter(day => day.block === number);
+    const label = !isMonthly ? (menu.isDemo ? 'Días de muestra' : 'Semana de prueba')
+      : number === 5 ? 'Días 29 y 30' : 'Semana ' + number;
+    const shoppingGroups = groups.map(group => ({
     name: groupNames[group] ?? group,
     items: [...shopping].filter(([key]) => menu.catalog[key].group === group)
       .sort(([a], [b]) => menu.catalog[a].name.localeCompare(menu.catalog[b].name, 'es'))
       .map(([key, amount]) => ({ name: ingredientName(key), amount: shoppingAmount(key, amount) })),
-  }));
-  return { weight, target, week, shoppingGroups, isDemo: menu.isDemo };
+    }));
+    return { number, label, days: blockDays, shoppingGroups };
+  });
+  return { weight, target, blocks, isDemo: menu.isDemo, isMonthly };
 }
 
 export type Plan = ReturnType<typeof makePlan>;
@@ -60,7 +73,7 @@ export function ingredientName(key: string) {
 }
 
 function shoppingAmount(key: string, amount: number) {
-  if (['pollo', 'res', 'pescado', 'arroz', 'lentejas', 'frijoles', 'guandu', 'name', 'yuca'].includes(key)) {
+  if (['pollo', 'res', 'pescado', 'cerdo', 'camaron', 'arroz', 'lentejas', 'frijoles', 'garbanzos', 'guandu', 'name', 'yuca'].includes(key)) {
     return 'aprox. ' + format(amount / 453.592) + ' lb';
   }
   if (key === 'atun' || key === 'sardina') return format(amount / (key === 'atun' ? 120 : 106)) + ' lata(s) chicas';
@@ -71,7 +84,7 @@ function shoppingAmount(key: string, amount: number) {
   return format(Math.round(amount)) + ' ' + menu.catalog[key].unit;
 }
 
-export function summaryLine(day: Plan['week'][number], plan: Plan) {
+export function summaryLine(day: Plan['blocks'][number]['days'][number], plan: Plan) {
   const status = day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ' · Alcanza la referencia';
   return format(day.total) + ' g de proteína estimada de ' + format(plan.target) + ' g' + status;
 }

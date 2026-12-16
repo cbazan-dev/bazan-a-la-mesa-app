@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-pilot/
+dist-month/
+dist-review/
 .env
 .env.*
 !.env.example

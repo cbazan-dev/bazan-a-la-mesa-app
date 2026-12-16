@@ -1,16 +1,20 @@
 # Bazán A la Mesa
 
-Menú de siete días para una persona, con ajuste orientativo de proteína según el peso, lista del súper y descarga en PDF.
+Menú de 30 días para una persona, con 90 desayunos, almuerzos y cenas organizados en cinco bloques, lista del súper por bloque y un PDF con enlaces a las 42 recetas. El peso ajusta la referencia estimada y las porciones de prueba.
 
 ## Uso local
 
-Con Node.js 22.12 o posterior, ejecuta `npm ci` para instalar las dependencias. `npm run dev` abre el piloto privado y `npm run dev:demo` abre la muestra pública. `npm run check` verifica los tipos de TypeScript.
+Con Node.js 22.12 o posterior, ejecuta `npm ci` para instalar las dependencias. `npm run dev` abre el menú mensual y `npm run dev:demo` abre la muestra pública. `npm run check` verifica los tipos de TypeScript.
 
 ## GitHub Pages
 
-`npm run build` produce en `dist/` la demo con los días 2 y 5. El contenido publicado sale de `src/data/demo.json`. `npm run build:pilot` deja el menú de siete días en `dist-pilot/`, para uso interno.
+`npm run build` produce en `dist/` la demo con los días 2 y 5. `npm run build:month` deja el menú mensual en `dist-month/`. `npm run build:review` genera una copia mensual en `dist-review/bazan-a-la-mesa-mensual.html` que se puede abrir directamente en el navegador.
 
 Si GitHub Pages está habilitado en este repositorio, el flujo de Actions publica el contenido de `dist/` desde `main`. En una cuenta que use un repositorio público para Pages, copia únicamente el resultado de `dist/` al repositorio de la demo.
+
+## Datos del menú
+
+El menú mensual conserva cuatro semanas de siete días y un cierre de dos días. Reutiliza las recetas entre semanas e incluye los dos wraps. Las cantidades caseras y la proteína son aproximadas. Para los ingredientes añadidos al mes se usaron las fichas de [garbanzos cocidos del USDA](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg16.pdf) y de [camarón crudo](https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F007433) y [lomo magro crudo](https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F006899) de FSANZ.
 
 ## Etapa de venta
 
