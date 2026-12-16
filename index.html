@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Come bien toda la semana | Tu menú</title>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img id="brand-logo" src="./src/assets/bazan-b-sonriente.png" alt="Bazán" width="60" height="60"></div>
+    <div class="hero">
+      <div>
+        <p id="demo-label" class="demo-label" hidden>Demo · 2 días de muestra</p>
+        <h1>Come bien toda la semana.</h1>
+        <p>Organiza tu súper y llévate las recetas en PDF.</p>
+      </div>
+      <form id="weight-form">
+        <label for="weight">Tu peso en kilos</label>
+        <div class="formrow">
+          <input id="weight" type="number" inputmode="decimal" min="0.1" max="500" step="any" aria-describedby="weight-hint" value="70" required>
+          <button type="submit">Ajustar menú</button>
+        </div>
+        <small id="weight-hint">El menú usa tu peso para estimar una referencia de proteína.</small>
+      </form>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <p id="target" aria-live="polite"></p>
+    <button class="download" type="button" id="download">Descargar mi PDF ↓</button>
+    <div id="notice" role="status" hidden></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Menú semanal y lista de compras"></nav>
+  <section id="content" aria-labelledby="view-heading" aria-live="polite"><h2 id="view-heading">Menú</h2></section>
+  <details class="calculation">
+    <summary>Cómo se calcula</summary>
+    <p>Multiplicamos el peso por 1,5 para obtener la referencia diaria en gramos. Sumamos la proteína estimada de los platos y elegimos el menor añadido disponible que cubra la diferencia. Cuando ningún añadido alcanza, mostramos el menú y cuánto falta.</p>
+  </details>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

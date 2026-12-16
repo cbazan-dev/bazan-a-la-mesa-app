@@ -1,0 +1,2572 @@
+{
+  "isDemo": false,
+  "days": [
+    {
+      "day": 1,
+      "cost": "Económico",
+      "ids": [
+        "D01",
+        "A01",
+        "C01"
+      ],
+      "base": 109.4,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 109.4,
+          "differenceG": 19.4,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 109.4,
+          "differenceG": 4.4,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 123.1,
+          "differenceG": 3.1,
+          "addedG": 13.7,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D01"
+            },
+            {
+              "meal": "almuerzo",
+              "name": "½ de taza de frijoles rojos cocidos y escurridos",
+              "ingredient": {
+                "ingredient": "frijoles",
+                "measure": "½ de taza de frijoles rojos cocidos y escurridos",
+                "referenceQuantity": 88.5,
+                "basis": "g",
+                "proteinG": 7.7
+              },
+              "instruction": "Calienta los frijoles junto con el guiso o úsalos como acompañamiento.",
+              "recipeId": "A01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "cost": "Económico",
+      "ids": [
+        "D02",
+        "A02",
+        "C02"
+      ],
+      "base": 86.8,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 92.8,
+          "differenceG": 2.8,
+          "addedG": 6,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D02"
+            }
+          ]
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 112.3,
+          "differenceG": 7.3,
+          "addedG": 25.5,
+          "additions": [
+            {
+              "meal": "almuerzo",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A02"
+            }
+          ]
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 124.7,
+          "differenceG": 4.7,
+          "addedG": 37.9,
+          "additions": [
+            {
+              "meal": "almuerzo",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A02"
+            },
+            {
+              "meal": "almuerzo",
+              "name": "¼ de taza de lentejas secas",
+              "ingredient": {
+                "ingredient": "lentejas",
+                "measure": "¼ de taza de lentejas secas",
+                "referenceQuantity": 48,
+                "basis": "g",
+                "proteinG": 12.4
+              },
+              "instruction": "Enjuaga las lentejas adicionales. Hiérvelas aparte hasta que estén tiernas y agrégalas al servir.",
+              "recipeId": "A02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "cost": "Económico",
+      "ids": [
+        "D03",
+        "A03",
+        "C03"
+      ],
+      "base": 76.7,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 95.1,
+          "differenceG": 5.1,
+          "addedG": 18.4,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D03"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de taza de lentejas secas",
+              "ingredient": {
+                "ingredient": "lentejas",
+                "measure": "¼ de taza de lentejas secas",
+                "referenceQuantity": 48,
+                "basis": "g",
+                "proteinG": 12.4
+              },
+              "instruction": "Enjuaga las lentejas adicionales. Hiérvelas aparte hasta que estén tiernas y agrégalas al servir.",
+              "recipeId": "C03"
+            }
+          ]
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 108.2,
+          "differenceG": 3.2,
+          "addedG": 31.5,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D03"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "C03"
+            }
+          ]
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 126.6,
+          "differenceG": 6.6,
+          "addedG": 49.9,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "2 huevos grandes",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "2 huevos grandes",
+                "referenceQuantity": 2,
+                "basis": "unidad",
+                "proteinG": 12
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D03"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "C03"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de taza de lentejas secas",
+              "ingredient": {
+                "ingredient": "lentejas",
+                "measure": "¼ de taza de lentejas secas",
+                "referenceQuantity": 48,
+                "basis": "g",
+                "proteinG": 12.4
+              },
+              "instruction": "Enjuaga las lentejas adicionales. Hiérvelas aparte hasta que estén tiernas y agrégalas al servir.",
+              "recipeId": "C03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "cost": "Económico",
+      "ids": [
+        "D04",
+        "A04",
+        "C04"
+      ],
+      "base": 106,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 106,
+          "differenceG": 16,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 106,
+          "differenceG": 1,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 124.8,
+          "differenceG": 4.8,
+          "addedG": 18.8,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D04"
+            },
+            {
+              "meal": "almuerzo",
+              "name": "⅛ de libra de pechuga cruda (la mitad de una de las cuatro partes)",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa ½ de una parte",
+                "referenceQuantity": 56.7,
+                "basis": "g",
+                "proteinG": 12.8
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "cost": "Económico",
+      "ids": [
+        "D05",
+        "A05",
+        "C05"
+      ],
+      "base": 71.3,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 96.8,
+          "differenceG": 6.8,
+          "addedG": 25.5,
+          "additions": [
+            {
+              "meal": "almuerzo",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A05"
+            }
+          ]
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 109.2,
+          "differenceG": 4.2,
+          "addedG": 37.9,
+          "additions": [
+            {
+              "meal": "almuerzo",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A05"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de taza de lentejas secas",
+              "ingredient": {
+                "ingredient": "lentejas",
+                "measure": "¼ de taza de lentejas secas",
+                "referenceQuantity": 48,
+                "basis": "g",
+                "proteinG": 12.4
+              },
+              "instruction": "Enjuaga las lentejas adicionales. Hiérvelas aparte hasta que estén tiernas y agrégalas al servir.",
+              "recipeId": "C05"
+            }
+          ]
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 122.9,
+          "differenceG": 2.9,
+          "addedG": 51.6,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D05"
+            },
+            {
+              "meal": "almuerzo",
+              "name": "¼ de libra de pechuga cruda",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+                "referenceQuantity": 113.4,
+                "basis": "g",
+                "proteinG": 25.5
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A05"
+            },
+            {
+              "meal": "cena",
+              "name": "¼ de taza de lentejas secas",
+              "ingredient": {
+                "ingredient": "lentejas",
+                "measure": "¼ de taza de lentejas secas",
+                "referenceQuantity": 48,
+                "basis": "g",
+                "proteinG": 12.4
+              },
+              "instruction": "Enjuaga las lentejas adicionales. Hiérvelas aparte hasta que estén tiernas y agrégalas al servir.",
+              "recipeId": "C05"
+            },
+            {
+              "meal": "cena",
+              "name": "½ de taza de frijoles rojos cocidos y escurridos",
+              "ingredient": {
+                "ingredient": "frijoles",
+                "measure": "½ de taza de frijoles rojos cocidos y escurridos",
+                "referenceQuantity": 88.5,
+                "basis": "g",
+                "proteinG": 7.7
+              },
+              "instruction": "Calienta los frijoles junto con el guiso o úsalos como acompañamiento.",
+              "recipeId": "C05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "cost": "Mayor costo",
+      "ids": [
+        "D06",
+        "A06",
+        "C06"
+      ],
+      "base": 122.8,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 122.8,
+          "differenceG": 32.8,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 122.8,
+          "differenceG": 17.8,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 122.8,
+          "differenceG": 2.8,
+          "addedG": 0,
+          "additions": []
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "cost": "Mayor costo",
+      "ids": [
+        "D07",
+        "A07",
+        "C07"
+      ],
+      "base": 104.7,
+      "examples": [
+        {
+          "weightKg": 60,
+          "targetG": 90,
+          "estimateG": 104.7,
+          "differenceG": 14.7,
+          "addedG": 0,
+          "additions": []
+        },
+        {
+          "weightKg": 70,
+          "targetG": 105,
+          "estimateG": 110.7,
+          "differenceG": 5.7,
+          "addedG": 6,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D07"
+            }
+          ]
+        },
+        {
+          "weightKg": 80,
+          "targetG": 120,
+          "estimateG": 123.5,
+          "differenceG": 3.5,
+          "addedG": 18.8,
+          "additions": [
+            {
+              "meal": "desayuno",
+              "name": "1 huevo grande",
+              "ingredient": {
+                "ingredient": "huevo",
+                "measure": "1 huevo grande",
+                "referenceQuantity": 1,
+                "basis": "unidad",
+                "proteinG": 6
+              },
+              "instruction": "Cocina hasta que el huevo quede firme. Agrégalo al plato o sírvelo al lado.",
+              "recipeId": "D07"
+            },
+            {
+              "meal": "almuerzo",
+              "name": "⅛ de libra de pechuga cruda (la mitad de una de las cuatro partes)",
+              "ingredient": {
+                "ingredient": "pollo",
+                "measure": "Divide 1 libra en 4 partes iguales y usa ½ de una parte",
+                "referenceQuantity": 56.7,
+                "basis": "g",
+                "proteinG": 12.8
+              },
+              "instruction": "Usa pechuga sin piel ni hueso. Córtala en trozos, cocínala aparte hasta que el centro llegue a 74 °C y mézclala con el plato al servir.",
+              "recipeId": "A07"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recipes": {
+    "D01": {
+      "name": "Tortillas con huevos pericos y papaya",
+      "time": "25 min",
+      "ingredients": [
+        {
+          "ingredient": "harina",
+          "measure": "½ de taza de harina de maíz precocida",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 4.7
+        },
+        {
+          "ingredient": "agua",
+          "measure": "¼ taza + 2 cucharadas",
+          "referenceQuantity": 90,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "huevo",
+          "measure": "2 huevos grandes",
+          "referenceQuantity": 2,
+          "basis": "unidad",
+          "proteinG": 12
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "½ tomate mediano",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "¼ cebolla chica",
+          "referenceQuantity": 15,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "papaya",
+          "measure": "1 taza picada",
+          "referenceQuantity": 145,
+          "basis": "g",
+          "proteinG": 0.7
+        }
+      ],
+      "steps": [
+        "Mezcla la harina con el agua y la mitad de la sal. Forma dos tortillas delgadas y cocina en sartén antiadherente unos 4 minutos por lado, hasta que el centro esté cocido.",
+        "Sofríe el tomate y la cebolla picados con el aceite 3 minutos. Agrega los huevos y el resto de la sal; cocina hasta que estén firmes.",
+        "Sirve con las tortillas y la papaya en cubos."
+      ],
+      "proteinG": 18.1
+    },
+    "A01": {
+      "name": "Pollo guisado con arroz y ensalada",
+      "time": "40 min",
+      "ingredients": [
+        {
+          "ingredient": "pollo",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 38.3
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "½ de taza",
+          "referenceQuantity": 92.5,
+          "basis": "g",
+          "proteinG": 6.1
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "1 ají dulce grande",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "3 hojas medianas",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 taza en tiras",
+          "referenceQuantity": 70,
+          "basis": "g",
+          "proteinG": 0.9
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "1 ½ tazas + 2 cucharadas",
+          "referenceQuantity": 390,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Cocina el arroz con ¾ taza + 1 cucharada + 1 cucharadita de agua y parte de la sal.",
+        "Sofríe cebolla, ají y ajo con 1 cucharadita de aceite. Añade tomate, pollo en cubos y el resto del agua (¾ taza + 2 cucharaditas). Tapa y cocina 20 a 25 minutos, hasta que el pollo alcance 74 °C en el centro.",
+        "Termina con culantro y la sal restante. Sirve con el arroz y la ensalada de pepino y repollo con limón y 1 cucharadita de aceite que queda."
+      ],
+      "proteinG": 47.7
+    },
+    "C01": {
+      "name": "Sopa de pollo con ñame y culantro",
+      "time": "45 min",
+      "ingredients": [
+        {
+          "ingredient": "pollo",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 38.3
+        },
+        {
+          "ingredient": "name",
+          "measure": "1 ¼ taza en cubos",
+          "referenceQuantity": 187.5,
+          "basis": "g",
+          "proteinG": 2.9
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "maiz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 36.3,
+          "basis": "g",
+          "proteinG": 1.2
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "5 hojas medianas",
+          "referenceQuantity": 5,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "oregano",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "agua",
+          "measure": "3 tazas + 2 cucharadas",
+          "referenceQuantity": 750,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Pon a hervir el agua con pollo, cebolla, ajo, orégano y sal. Cocina a fuego suave 15 minutos.",
+        "Añade ñame y zanahoria en cubos y el maíz; cocina 20 a 25 minutos, hasta ablandar los vegetales y que el pollo alcance 74 °C.",
+        "Añade culantro y sirve todo el contenido de la olla."
+      ],
+      "proteinG": 43.6
+    },
+    "D02": {
+      "name": "Avena con guineo y maní",
+      "time": "12 min",
+      "ingredients": [
+        {
+          "ingredient": "avena",
+          "measure": "¾ de taza",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 7.5
+        },
+        {
+          "ingredient": "leche",
+          "measure": "1 taza",
+          "referenceQuantity": 240,
+          "basis": "ml",
+          "proteinG": 7.7
+        },
+        {
+          "ingredient": "agua",
+          "measure": "¼ taza + 2 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 100,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "guineo",
+          "measure": "1 guineo mediano",
+          "referenceQuantity": 120,
+          "basis": "g",
+          "proteinG": 1.3
+        },
+        {
+          "ingredient": "mani",
+          "measure": "2 cucharadas",
+          "referenceQuantity": 18,
+          "basis": "g",
+          "proteinG": 5.1
+        },
+        {
+          "ingredient": "canela",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": null
+        }
+      ],
+      "steps": [
+        "Calienta la leche con el agua. Agrega la avena y la canela; cocina a fuego suave 6 a 8 minutos, moviendo.",
+        "Sirve con el guineo en rodajas y el maní picado."
+      ],
+      "proteinG": 21.6
+    },
+    "A02": {
+      "name": "Lentejas con zapallo arroz y ensalada",
+      "time": "45 min",
+      "ingredients": [
+        {
+          "ingredient": "lentejas",
+          "measure": "½ de taza de lentejas secas",
+          "referenceQuantity": 96,
+          "basis": "g",
+          "proteinG": 24.8
+        },
+        {
+          "ingredient": "zapallo",
+          "measure": "1 taza en cubos",
+          "referenceQuantity": 140,
+          "basis": "g",
+          "proteinG": 1.4
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 46.3,
+          "basis": "g",
+          "proteinG": 3.1
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "½ tomate mediano",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "¾ ají dulce grande",
+          "referenceQuantity": 22.5,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ½ taza en tiras",
+          "referenceQuantity": 105,
+          "basis": "g",
+          "proteinG": 1.3
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 ½ tazas",
+          "referenceQuantity": 600,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Enjuaga las lentejas y cocínalas con 1 ¾ tazas + 2 cucharadas de agua. Cuando comiencen a ablandar, agrega el zapallo y cocina hasta que todo esté tierno.",
+        "Sofríe cebolla, ají, ajo y tomate con 1 cucharadita de aceite. Incorpora a las lentejas y añade parte de la sal.",
+        "Cocina el arroz con el resto del agua (½ taza + 2 cucharadas) y la sal restante. Acompaña con repollo y zanahoria, limón y 1 cucharadita de aceite que queda."
+      ],
+      "proteinG": 32.6
+    },
+    "C02": {
+      "name": "Wrap de pollo al limón con repollo crujiente",
+      "time": "20 min",
+      "ingredients": [
+        {
+          "ingredient": "tortillaWrap",
+          "measure": "1 tortilla grande de harina",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 4
+        },
+        {
+          "ingredient": "pollo",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1",
+          "referenceQuantity": 113.4,
+          "basis": "g",
+          "proteinG": 25.5
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "½ de taza en tiras",
+          "referenceQuantity": 35,
+          "basis": "g",
+          "proteinG": 0.4
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¼ tomate mediano",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "yogur",
+          "measure": "¼ de taza",
+          "referenceQuantity": 61.3,
+          "basis": "g",
+          "proteinG": 2.1
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Corta la pechuga en tiras finas. Sazónala con sal, ajo picado y un chorrito del limón. Saltéala con el aceite hasta que el centro del pollo llegue a 74 °C.",
+        "Mezcla el yogur con el resto del limón. Corta el tomate en tiras y seca el repollo para que la tortilla quede firme.",
+        "Calienta la tortilla en la sartén unos segundos por lado. Pon el pollo, el repollo y el tomate en el centro. Agrega un poco de salsa, dobla los lados y enrolla. Sirve el resto de la salsa al lado."
+      ],
+      "proteinG": 32.6
+    },
+    "D03": {
+      "name": "Bollo con queso fresco y piña",
+      "time": "10 min",
+      "ingredients": [
+        {
+          "ingredient": "bollo",
+          "measure": "1 bollo chico",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 2.5
+        },
+        {
+          "ingredient": "queso",
+          "measure": "½ de taza desmenuzada",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 10.3
+        },
+        {
+          "ingredient": "pina",
+          "measure": "1 taza picada",
+          "referenceQuantity": 165,
+          "basis": "g",
+          "proteinG": 0.9
+        },
+        {
+          "ingredient": "leche",
+          "measure": "¾ de taza",
+          "referenceQuantity": 180,
+          "basis": "ml",
+          "proteinG": 5.8
+        }
+      ],
+      "steps": [
+        "Calienta el bollo según el envase o al vapor, hasta que esté caliente en el centro.",
+        "Corta el queso y la piña. Sirve con el bollo y la leche medida."
+      ],
+      "proteinG": 19.5
+    },
+    "A03": {
+      "name": "Guacho de sardinas con vegetales",
+      "time": "35 min",
+      "ingredients": [
+        {
+          "ingredient": "sardina",
+          "measure": "1 lata chica escurrida (busca 106 g de peso escurrido en la etiqueta)",
+          "referenceQuantity": 106,
+          "basis": "g",
+          "proteinG": 26
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "½ de taza",
+          "referenceQuantity": 92.5,
+          "basis": "g",
+          "proteinG": 6.1
+        },
+        {
+          "ingredient": "zapallo",
+          "measure": "¾ de taza en cubos",
+          "referenceQuantity": 105,
+          "basis": "g",
+          "proteinG": 1.1
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "¾ ají dulce grande",
+          "referenceQuantity": 22.5,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "3 hojas medianas",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 tazas + 1 cucharada + 1 cucharadita",
+          "referenceQuantity": 500,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Sofríe cebolla, ají, ajo y tomate con el aceite.",
+        "Añade arroz, zapallo y zanahoria en cubos, agua y sal. Cocina a fuego suave 20 a 25 minutos; mueve y agrega agua si se seca.",
+        "Incorpora las sardinas escurridas y el culantro. Cocina unos minutos más hasta que todo esté bien caliente."
+      ],
+      "proteinG": 35.4
+    },
+    "C03": {
+      "name": "Arroz con huevo y vegetales",
+      "time": "30 min",
+      "ingredients": [
+        {
+          "ingredient": "arroz",
+          "measure": "½ de taza",
+          "referenceQuantity": 92.5,
+          "basis": "g",
+          "proteinG": 6.1
+        },
+        {
+          "ingredient": "huevo",
+          "measure": "2 huevos grandes",
+          "referenceQuantity": 2,
+          "basis": "unidad",
+          "proteinG": 12
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ½ taza en tiras",
+          "referenceQuantity": 105,
+          "basis": "g",
+          "proteinG": 1.3
+        },
+        {
+          "ingredient": "maiz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 36.3,
+          "basis": "g",
+          "proteinG": 1.2
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "agua",
+          "measure": "½ taza + 3 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 175,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Cocina el arroz con el agua y parte de la sal.",
+        "Sofríe cebolla, ajo y zanahoria con el aceite 5 minutos. Agrega repollo y maíz y cocina hasta que estén tiernos.",
+        "Haz un espacio y cocina los huevos con la sal restante hasta que estén firmes. Mezcla con los vegetales y el arroz caliente."
+      ],
+      "proteinG": 21.8
+    },
+    "D04": {
+      "name": "Yuca con huevo y tomate",
+      "time": "35 min",
+      "ingredients": [
+        {
+          "ingredient": "yuca",
+          "measure": "1 taza en cubos",
+          "referenceQuantity": 200,
+          "basis": "g",
+          "proteinG": 2.7
+        },
+        {
+          "ingredient": "huevo",
+          "measure": "2 huevos grandes",
+          "referenceQuantity": 2,
+          "basis": "unidad",
+          "proteinG": 12
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "melon",
+          "measure": "1 taza picada",
+          "referenceQuantity": 160,
+          "basis": "g",
+          "proteinG": 1.3
+        },
+        {
+          "ingredient": "agua",
+          "measure": "3 ¾ tazas",
+          "referenceQuantity": 900,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Corta y hierve la yuca en el agua 20 a 30 minutos, hasta que esté blanda. Escurre, desecha el agua y retira la fibra central.",
+        "Cocina el tomate picado con el aceite 3 minutos. Añade los huevos y la sal; cocina hasta que queden firmes.",
+        "Sirve con la yuca y el melón."
+      ],
+      "proteinG": 16.8
+    },
+    "A04": {
+      "name": "Arroz con pollo y ensalada de repollo",
+      "time": "40 min",
+      "ingredients": [
+        {
+          "ingredient": "pollo",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 38.3
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "½ de taza",
+          "referenceQuantity": 92.5,
+          "basis": "g",
+          "proteinG": 6.1
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 zanahoria mediana",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.6
+        },
+        {
+          "ingredient": "maiz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 36.3,
+          "basis": "g",
+          "proteinG": 1.2
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "1 ají dulce grande",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "½ tomate mediano",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "3 hojas medianas",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ½ taza en tiras",
+          "referenceQuantity": 105,
+          "basis": "g",
+          "proteinG": 1.3
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "¾ taza + 2 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 220,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Sofríe cebolla, ají, ajo y tomate con 1 cucharadita de aceite. Agrega el pollo en cubos y cocina unos minutos.",
+        "Añade arroz, zanahoria, maíz, agua y sal. Tapa y cocina a fuego suave 20 a 25 minutos. Comprueba que el arroz esté tierno y el pollo alcance 74 °C; termina con culantro.",
+        "Sirve con repollo y pepino con limón y 1 cucharadita de aceite que queda."
+      ],
+      "proteinG": 49.6
+    },
+    "C04": {
+      "name": "Ensalada de papa y atún con yogur",
+      "time": "30 min",
+      "ingredients": [
+        {
+          "ingredient": "papa",
+          "measure": "1 ¾ papa mediana",
+          "referenceQuantity": 262.5,
+          "basis": "g",
+          "proteinG": 5.4
+        },
+        {
+          "ingredient": "atun",
+          "measure": "1 lata chica escurrida (busca 120 g de peso escurrido en la etiqueta)",
+          "referenceQuantity": 120,
+          "basis": "g",
+          "proteinG": 30.4
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "¼ cebolla chica",
+          "referenceQuantity": 15,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "yogur",
+          "measure": "¼ de taza",
+          "referenceQuantity": 61.3,
+          "basis": "g",
+          "proteinG": 2.1
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "agua",
+          "measure": "3 ¾ tazas",
+          "referenceQuantity": 900,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Hierve la papa y la zanahoria cortadas en el agua hasta que estén tiernas, unos 15 a 20 minutos. Escurre.",
+        "Mezcla yogur, limón, aceite y sal. Añade atún escurrido, cebolla, pepino y los vegetales cocidos.",
+        "Sirve de inmediato o enfría y refrigera pronto en un recipiente poco profundo."
+      ],
+      "proteinG": 39.6
+    },
+    "D05": {
+      "name": "Wrap tostado de huevo, frijoles y queso blanco",
+      "time": "15 min",
+      "ingredients": [
+        {
+          "ingredient": "tortillaWrap",
+          "measure": "1 tortilla grande de harina",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 4
+        },
+        {
+          "ingredient": "huevo",
+          "measure": "1 huevo grande",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 6
+        },
+        {
+          "ingredient": "frijoles",
+          "measure": "½ de taza de frijoles rojos cocidos y escurridos",
+          "referenceQuantity": 88.5,
+          "basis": "g",
+          "proteinG": 7.7
+        },
+        {
+          "ingredient": "queso",
+          "measure": "¼ de taza desmenuzada",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 5.1
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¼ tomate mediano",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "¼ cebolla chica",
+          "referenceQuantity": 15,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "papaya",
+          "measure": "1 taza picada",
+          "referenceQuantity": 145,
+          "basis": "g",
+          "proteinG": 0.7
+        }
+      ],
+      "steps": [
+        "Sofríe la cebolla y el tomate picados con el aceite. Agrega los frijoles, májalos con un tenedor y caliéntalos hasta que queden espesos.",
+        "Revuelve el huevo con una pizca de sal y cocínalo hasta que quede firme. Calienta la tortilla para que se doble sin romperse.",
+        "Unta los frijoles, agrega el huevo y desmenuza el queso encima. Dobla los lados y enrolla. Tuesta el wrap con el cierre hacia abajo y sírvelo con la papaya."
+      ],
+      "proteinG": 24
+    },
+    "A05": {
+      "name": "Frijoles guisados con huevo y yuca",
+      "time": "40 min",
+      "ingredients": [
+        {
+          "ingredient": "frijoles",
+          "measure": "1 taza de frijoles rojos cocidos y escurridos",
+          "referenceQuantity": 177,
+          "basis": "g",
+          "proteinG": 15.3
+        },
+        {
+          "ingredient": "huevo",
+          "measure": "1 huevo grande",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 6
+        },
+        {
+          "ingredient": "yuca",
+          "measure": "1 taza en cubos",
+          "referenceQuantity": 200,
+          "basis": "g",
+          "proteinG": 2.7
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "¾ ají dulce grande",
+          "referenceQuantity": 22.5,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ¾ taza en tiras",
+          "referenceQuantity": 122.5,
+          "basis": "g",
+          "proteinG": 1.6
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 zanahoria mediana",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.6
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "4 tazas + 2 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 1000,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Hierve la yuca en 3 ¾ tazas de agua 20 a 30 minutos, hasta ablandar. Escurre, desecha el agua y retira la fibra central.",
+        "Sofríe cebolla, ají, ajo y tomate con 1 cucharadita de aceite. Añade frijoles, el resto del agua (¼ taza + 2 cucharadas + 2 cucharaditas) y parte de la sal; cocina 8 minutos. Añade el huevo, tapa y cocina hasta que clara y yema estén firmes.",
+        "Sirve con la yuca y una ensalada de repollo y zanahoria con limón, sal y aceite restantes."
+      ],
+      "proteinG": 27.8
+    },
+    "C05": {
+      "name": "Guacho de lentejas con zapallo",
+      "time": "45 min",
+      "ingredients": [
+        {
+          "ingredient": "lentejas",
+          "measure": "¼ de taza de lentejas secas",
+          "referenceQuantity": 48,
+          "basis": "g",
+          "proteinG": 12.4
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 46.3,
+          "basis": "g",
+          "proteinG": 3.1
+        },
+        {
+          "ingredient": "zapallo",
+          "measure": "1 ¼ taza en cubos",
+          "referenceQuantity": 175,
+          "basis": "g",
+          "proteinG": 1.8
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "aji",
+          "measure": "¾ ají dulce grande",
+          "referenceQuantity": 22.5,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "3 hojas medianas",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 ½ tazas + 3 cucharadas + 1 cucharadita",
+          "referenceQuantity": 650,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Enjuaga las lentejas y cocínalas en el agua 12 a 15 minutos, hasta que comiencen a ablandar.",
+        "Sofríe cebolla, ají, ajo y tomate con el aceite. Agrega a la olla junto con arroz, zapallo y zanahoria en cubos y sal.",
+        "Cocina 20 a 25 minutos más, moviendo, hasta que todo esté tierno. Ajusta el agua y termina con culantro."
+      ],
+      "proteinG": 19.5
+    },
+    "D06": {
+      "name": "Omelet con queso aguacate y pan",
+      "time": "18 min",
+      "ingredients": [
+        {
+          "ingredient": "huevo",
+          "measure": "2 huevos grandes",
+          "referenceQuantity": 2,
+          "basis": "unidad",
+          "proteinG": 12
+        },
+        {
+          "ingredient": "queso",
+          "measure": "¼ de taza desmenuzada",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 5.1
+        },
+        {
+          "ingredient": "aguacate",
+          "measure": "½ aguacate mediano",
+          "referenceQuantity": 70,
+          "basis": "g",
+          "proteinG": 1.4
+        },
+        {
+          "ingredient": "pan",
+          "measure": "2 rebanadas",
+          "referenceQuantity": 2,
+          "basis": "unidad",
+          "proteinG": 6
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "½ tomate mediano",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharadita",
+          "referenceQuantity": 5,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "pina",
+          "measure": "1 taza picada",
+          "referenceQuantity": 165,
+          "basis": "g",
+          "proteinG": 0.9
+        }
+      ],
+      "steps": [
+        "Bate los huevos con la sal. Calienta el aceite y vierte los huevos en una sartén pequeña.",
+        "Añade el queso y el tomate picados; dobla y cocina a fuego suave hasta que todo el huevo esté firme.",
+        "Sirve con el pan tostado, el aguacate y la piña."
+      ],
+      "proteinG": 25.9
+    },
+    "A06": {
+      "name": "Carne guisada con papa arroz y ensalada",
+      "time": "75 min",
+      "ingredients": [
+        {
+          "ingredient": "res",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 37.5
+        },
+        {
+          "ingredient": "papa",
+          "measure": "¾ papa mediana",
+          "referenceQuantity": 112.5,
+          "basis": "g",
+          "proteinG": 2.3
+        },
+        {
+          "ingredient": "arroz",
+          "measure": "¼ de taza",
+          "referenceQuantity": 46.3,
+          "basis": "g",
+          "proteinG": 3.1
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "1 tomate mediano",
+          "referenceQuantity": 120,
+          "basis": "g",
+          "proteinG": 1.1
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "¾ cebolla chica",
+          "referenceQuantity": 45,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "aji",
+          "measure": "1 ají dulce grande",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "zanahoria",
+          "measure": "1 ¼ zanahoria mediana",
+          "referenceQuantity": 75,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ¼ taza en tiras",
+          "referenceQuantity": 87.5,
+          "basis": "g",
+          "proteinG": 1.1
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "oregano",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 ½ tazas + 3 cucharadas + 1 cucharadita",
+          "referenceQuantity": 650,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Sofríe cebolla, ají y ajo con 1 cucharadita de aceite. Añade la carne en cubos y dora. Incorpora tomate, orégano, parte de la sal y 2 tazas + 1 cucharada + 1 cucharadita de agua. Tapa y cocina 45 a 60 minutos, hasta que esté tierna.",
+        "Añade papa y zanahoria los últimos 15 a 20 minutos. Cocina el arroz aparte con el resto del agua (½ taza + 2 cucharadas) y la sal restante.",
+        "Sirve con pepino y repollo, limón y 1 cucharadita de aceite que queda."
+      ],
+      "proteinG": 47.6
+    },
+    "C06": {
+      "name": "Pollo al horno con maduro y guandú",
+      "time": "50 min",
+      "ingredients": [
+        {
+          "ingredient": "pollo",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 38.3
+        },
+        {
+          "ingredient": "platanoM",
+          "measure": "1 plátano mediano",
+          "referenceQuantity": 180,
+          "basis": "g",
+          "proteinG": 2.3
+        },
+        {
+          "ingredient": "guandu",
+          "measure": "½ de taza",
+          "referenceQuantity": 84,
+          "basis": "g",
+          "proteinG": 5.7
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 ¾ taza en tiras",
+          "referenceQuantity": 122.5,
+          "basis": "g",
+          "proteinG": 1.6
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "½ cebolla chica",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "oregano",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada + 1 cucharadita",
+          "referenceQuantity": 20,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 40,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Calienta el horno a 200 °C. Sazona el pollo con ajo, orégano, parte de la sal y 1 cucharadita de aceite. Ponlo en una bandeja y cocina hasta que alcance 74 °C en el centro.",
+        "Pon el plátano cortado a lo largo en otra zona de la bandeja con 1 cucharadita de aceite. Hornea unos 20 a 25 minutos hasta ablandar; retira cuando esté listo.",
+        "Calienta guandú con el agua y la sal restante. Sirve todo con la ensalada de tomate, repollo y cebolla con limón y 1 cucharadita de aceite que queda."
+      ],
+      "proteinG": 49.3
+    },
+    "D07": {
+      "name": "Bollo con aguacate queso y yogur",
+      "time": "10 min",
+      "ingredients": [
+        {
+          "ingredient": "bollo",
+          "measure": "1 bollo chico",
+          "referenceQuantity": 1,
+          "basis": "unidad",
+          "proteinG": 2.5
+        },
+        {
+          "ingredient": "queso",
+          "measure": "½ de taza desmenuzada",
+          "referenceQuantity": 60,
+          "basis": "g",
+          "proteinG": 10.3
+        },
+        {
+          "ingredient": "aguacate",
+          "measure": "½ aguacate mediano",
+          "referenceQuantity": 70,
+          "basis": "g",
+          "proteinG": 1.4
+        },
+        {
+          "ingredient": "yogur",
+          "measure": "¾ de taza",
+          "referenceQuantity": 183.8,
+          "basis": "g",
+          "proteinG": 6.4
+        },
+        {
+          "ingredient": "papaya",
+          "measure": "1 taza picada",
+          "referenceQuantity": 145,
+          "basis": "g",
+          "proteinG": 0.7
+        }
+      ],
+      "steps": [
+        "Calienta el bollo según el envase.",
+        "Sirve con el queso y el aguacate en láminas.",
+        "Mezcla la papaya con el yogur y acompaña."
+      ],
+      "proteinG": 21.3
+    },
+    "A07": {
+      "name": "Pescado con plátano verde al horno y ensalada",
+      "time": "45 min",
+      "ingredients": [
+        {
+          "ingredient": "pescado",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 34.2
+        },
+        {
+          "ingredient": "platanoV",
+          "measure": "1 plátano mediano",
+          "referenceQuantity": 180,
+          "basis": "g",
+          "proteinG": 2.3
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "repollo",
+          "measure": "1 taza en tiras",
+          "referenceQuantity": 70,
+          "basis": "g",
+          "proteinG": 0.9
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada + 1 cucharadita",
+          "referenceQuantity": 20,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "2 ¾ tazas + 2 cucharadas + 2 cucharaditas",
+          "referenceQuantity": 700,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Calienta el horno a 210 °C. Hierve el plátano en rodajas gruesas en el agua 8 a 10 minutos. Escurre, aplasta con cuidado, unta con 2 cucharaditas de aceite y hornea 15 a 20 minutos, volteando.",
+        "Sazona el pescado con ajo y parte de la sal. Cocina en sartén con 1 cucharadita de aceite que queda hasta que el centro alcance 63 °C. Añade la mitad del limón.",
+        "Sirve con el plátano y la ensalada de tomate, pepino y repollo con el limón y la sal restantes."
+      ],
+      "proteinG": 39.2
+    },
+    "C07": {
+      "name": "Res desmechada con yuca y aguacate",
+      "time": "80 min",
+      "ingredients": [
+        {
+          "ingredient": "res",
+          "measure": "Divide 1 libra en 4 partes iguales y usa 1 ½",
+          "referenceQuantity": 170.1,
+          "basis": "g",
+          "proteinG": 37.5
+        },
+        {
+          "ingredient": "yuca",
+          "measure": "1 taza en cubos",
+          "referenceQuantity": 200,
+          "basis": "g",
+          "proteinG": 2.7
+        },
+        {
+          "ingredient": "aguacate",
+          "measure": "½ aguacate mediano",
+          "referenceQuantity": 70,
+          "basis": "g",
+          "proteinG": 1.4
+        },
+        {
+          "ingredient": "tomate",
+          "measure": "¾ tomate mediano",
+          "referenceQuantity": 90,
+          "basis": "g",
+          "proteinG": 0.8
+        },
+        {
+          "ingredient": "pepino",
+          "measure": "½ pepino mediano",
+          "referenceQuantity": 100,
+          "basis": "g",
+          "proteinG": 0.7
+        },
+        {
+          "ingredient": "cebolla",
+          "measure": "¾ cebolla chica",
+          "referenceQuantity": 45,
+          "basis": "g",
+          "proteinG": 0.5
+        },
+        {
+          "ingredient": "aji",
+          "measure": "1 ají dulce grande",
+          "referenceQuantity": 30,
+          "basis": "g",
+          "proteinG": 0.3
+        },
+        {
+          "ingredient": "ajo",
+          "measure": "1 diente",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": 0.2
+        },
+        {
+          "ingredient": "culantro",
+          "measure": "3 hojas medianas",
+          "referenceQuantity": 3,
+          "basis": "g",
+          "proteinG": null
+        },
+        {
+          "ingredient": "aceite",
+          "measure": "2 cucharaditas",
+          "referenceQuantity": 10,
+          "basis": "ml",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "sal",
+          "measure": "1 pizca",
+          "referenceQuantity": 1,
+          "basis": "g",
+          "proteinG": 0
+        },
+        {
+          "ingredient": "limon",
+          "measure": "1 cucharada",
+          "referenceQuantity": 15,
+          "basis": "ml",
+          "proteinG": 0.1
+        },
+        {
+          "ingredient": "agua",
+          "measure": "6 ¼ tazas",
+          "referenceQuantity": 1500,
+          "basis": "ml",
+          "proteinG": 0
+        }
+      ],
+      "steps": [
+        "Cocina la res con 2 ½ tazas de agua, la mitad de la cebolla, ajo y parte de la sal hasta que se pueda desmechar, unos 50 a 70 minutos. Añade agua si hace falta.",
+        "Hierve la yuca aparte con el resto del agua (3 ¾ tazas) 20 a 30 minutos, hasta ablandar. Escurre, desecha el agua y retira la fibra central.",
+        "Desmecha la carne. Sofríe la cebolla restante, ají y tomate con 1 cucharadita de aceite; añade carne y un poco de su caldo, cocina 5 minutos y termina con culantro. Sirve con yuca, aguacate, pepino, limón, sal y aceite restantes."
+      ],
+      "proteinG": 44.2
+    }
+  },
+  "catalog": {
+    "harina": {
+      "name": "Harina de maíz precocida",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "agua": {
+      "name": "Agua",
+      "unit": "ml",
+      "group": "Agua"
+    },
+    "huevo": {
+      "name": "Huevos",
+      "unit": "unidades",
+      "group": "Proteínas y lácteos"
+    },
+    "tomate": {
+      "name": "Tomate",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "cebolla": {
+      "name": "Cebolla",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "aceite": {
+      "name": "Aceite vegetal",
+      "unit": "ml",
+      "group": "Despensa"
+    },
+    "sal": {
+      "name": "Sal",
+      "unit": "g",
+      "group": "Despensa"
+    },
+    "papaya": {
+      "name": "Papaya pelada sin semillas",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "pollo": {
+      "name": "Pollo crudo sin piel ni hueso",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "arroz": {
+      "name": "Arroz crudo",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "aji": {
+      "name": "Ají dulce",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "ajo": {
+      "name": "Ajo pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "culantro": {
+      "name": "Culantro",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "pepino": {
+      "name": "Pepino",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "repollo": {
+      "name": "Repollo",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "limon": {
+      "name": "Jugo de limón",
+      "unit": "ml",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "name": {
+      "name": "Ñame pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "zanahoria": {
+      "name": "Zanahoria",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "maiz": {
+      "name": "Maíz tierno desgranado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "oregano": {
+      "name": "Orégano seco",
+      "unit": "g",
+      "group": "Despensa"
+    },
+    "avena": {
+      "name": "Avena en hojuelas",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "leche": {
+      "name": "Leche pasteurizada",
+      "unit": "ml",
+      "group": "Proteínas y lácteos"
+    },
+    "guineo": {
+      "name": "Guineo pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "mani": {
+      "name": "Maní tostado sin sal",
+      "unit": "g",
+      "group": "Despensa"
+    },
+    "canela": {
+      "name": "Canela molida",
+      "unit": "g",
+      "group": "Despensa"
+    },
+    "lentejas": {
+      "name": "Lentejas secas",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "zapallo": {
+      "name": "Zapallo pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "tortillaWrap": {
+      "name": "Tortilla de harina para wrap",
+      "unit": "unidades",
+      "group": "Cereales y menestras"
+    },
+    "yogur": {
+      "name": "Yogur natural sin azúcar pasteurizado",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "bollo": {
+      "name": "Bollo de maíz sencillo listo para calentar de unos 100 g",
+      "unit": "unidades",
+      "group": "Cereales y menestras"
+    },
+    "queso": {
+      "name": "Queso fresco pasteurizado",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "pina": {
+      "name": "Piña pelada",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "sardina": {
+      "name": "Sardinas en agua o aceite escurridas",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "yuca": {
+      "name": "Yuca pelada de uso alimentario",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "melon": {
+      "name": "Melón pelado sin semillas",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "papa": {
+      "name": "Papa",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "atun": {
+      "name": "Atún en agua escurrido",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "frijoles": {
+      "name": "Frijoles rojos cocidos y escurridos",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "aguacate": {
+      "name": "Pulpa de aguacate",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "pan": {
+      "name": "Pan integral",
+      "unit": "rebanadas",
+      "group": "Cereales y menestras"
+    },
+    "res": {
+      "name": "Res cruda para guisar sin hueso",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "platanoM": {
+      "name": "Plátano maduro pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    },
+    "guandu": {
+      "name": "Guandú cocido y escurrido",
+      "unit": "g",
+      "group": "Cereales y menestras"
+    },
+    "pescado": {
+      "name": "Filete de pescado crudo sin espinas",
+      "unit": "g",
+      "group": "Proteínas y lácteos"
+    },
+    "platanoV": {
+      "name": "Plátano verde pelado",
+      "unit": "g",
+      "group": "Vegetales frutas y tubérculos"
+    }
+  }
+}

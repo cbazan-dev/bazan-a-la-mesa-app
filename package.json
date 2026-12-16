@@ -1,0 +1,17 @@
+{
+  "name": "bazan-a-la-mesa-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite --mode pilot",
+    "dev:demo": "vite --mode demo",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build --mode demo",
+    "build:pilot": "npm run check && vite build --mode pilot --outDir dist-pilot",
+    "preview": "vite preview"
+  },
+  "dependencies": { "pdf-lib": "1.17.1" },
+  "devDependencies": { "typescript": "5.9.3", "vite": "7.3.8" }
+}
