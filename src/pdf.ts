@@ -55,7 +55,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   let y = pageTop;
   const logoScale = (width: number) => logo.scale(width / logo.width);
   const destinations = new Map<string, PDFPage>();
-  const links: { source: PDFPage; target: string; top: number; bottom: number }[] = [];
+  const links: { source: PDFPage; target: string; top: number; bottom: number; x?: number; width?: number }[] = [];
 
   function centered(text: string, baseline: number, size: number, font: typeof bold, color: typeof blue) {
     page.drawText(text, { x: (612 - font.widthOfTextAtSize(text, size)) / 2, y: baseline, size, font, color });
@@ -125,6 +125,12 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     links.push({ source: page, target, top, bottom: y + leading - 4 });
   }
 
+  function indexLink(value: string, target: string, x: number, baseline: number) {
+    const size = 14;
+    page.drawText(value, { x, y: baseline, size, font: bold, color: blue });
+    links.push({ source: page, target, top: baseline + 13, bottom: baseline - 5, x, width: bold.widthOfTextAtSize(value, size) + 5 });
+  }
+
   function heading(title: string, size = 36) {
     text(title, { size, font: bold, color: blue, advance: size + 7 });
   }
@@ -134,11 +140,6 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     page.drawRectangle({ x: left, y: y - 14, width: 3, height: 33, color: orange });
     page.drawText(title, { x: left + 14, y: y - 3, size: 17, font: bold, color: blue });
     y -= sectionAdvance;
-  }
-
-  function paleDivider() {
-    page.drawRectangle({ x: left, y: y + 7, width: right - left, height: 1, color: rule });
-    y -= 21;
   }
 
   // Read each row from left to right. Keep the complete quantity-first text together.
@@ -174,19 +175,26 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   if (plan.isMonthly) {
     start('GUÍA MENSUAL PARA UNA PERSONA');
     heading('Cómo usar tu menú');
-    text('Abre una semana para ver sus comidas y la lista del súper. En el menú, toca el nombre de un plato para ir a su receta.');
+    text('Elige una semana y toca un plato del menú para abrir su receta.');
+    y -= 13;
+    text('Una taza equivale a 240 ml, una cucharada a 15 ml y una cucharadita a 5 ml.');
+    y -= 13;
+    text('La proteína es estimada. La referencia es de 1,5 g por kilo.');
     y -= 18;
-    text('Usa una taza de 240 ml, una cucharada de 15 ml y una cucharadita de 5 ml. Consulta las cantidades de cada receta cuando vayas a cocinar.');
-    y -= 18;
-    text('La proteína es estimada. El cálculo usa 1,5 g por kilo como referencia y muestra cuánto falta si las porciones de prueba quedan cortas.');
-    y -= 25;
     for (const block of plan.blocks) {
       const first = block.days[0].number;
       const last = block.days[block.days.length - 1].number;
-      linkedText(block.label, 'menu-' + block.number, bold);
-      linkedText('Lista del súper para los días ' + first + ' a ' + last, 'shopping-' + block.number);
-      y -= 13;
+      const dates = block.label.startsWith('Semana') ? 'Días ' + first + ' a ' + last : '';
+      page.drawRectangle({ x: left, y: y - 49, width: right - left, height: 56, color: cream });
+      page.drawText(block.label, { x: left + 15, y: y - 13, size: 18, font: bold, color: blue });
+      if (dates) page.drawText(dates, {
+        x: right - 15 - regular.widthOfTextAtSize(dates, 13), y: y - 12, size: 13, font: regular, color: muted,
+      });
+      indexLink('Ver menú', 'menu-' + block.number, left + 15, y - 36);
+      indexLink('Ver lista del súper', 'shopping-' + block.number, left + 135, y - 36);
+      y -= 64;
     }
+    y -= 9;
     linkedText('Preparar los añadidos de proteína', 'extras');
     linkedText('Fichas de recetas', 'recipes');
   }
@@ -194,64 +202,51 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const recipeIndex = new Map<string, {day: number; recipe: Plan['blocks'][number]['days'][number]['recipes'][number]}>();
   const extraIndex = new Map<string, string>();
   for (const block of plan.blocks) {
-    const menuTitle = plan.isMonthly ? block.label : plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana';
-    function menuPage(continued = false) {
-      start(continued ? 'CONTINUACIÓN DEL MENÚ' : 'MENÚ PARA UNA PERSONA');
-      heading(menuTitle);
-    }
-    menuPage();
-    destinations.set('menu-' + block.number, page);
-    page.drawRectangle({ x: left, y: y - 12, width: right - left, height: 34, color: cream });
-    page.drawRectangle({ x: left, y: y - 12, width: 3, height: 34, color: orange });
-    const weightLabel = format(plan.weight) + ' kg';
-    page.drawText(weightLabel, { x: left + 14, y, size: 17, font: bold, color: blue });
-    page.drawText('Referencia diaria de proteína ' + format(plan.target) + ' g', {
-      x: left + 34 + bold.widthOfTextAtSize(weightLabel, 17), y: y + 1, size: 14, font: regular, color: ink,
-    });
-    y -= 50;
-    const mealX = left + 96;
-    const mealLeading = 23;
-    const additionLeading = 19;
-    const additionGap = 4;
-    const mealGap = 10;
-    const dayTitleAdvance = 27;
-    const estimateAdvance = 30;
+    const dayLabel = plan.isMonthly ? block.label.toLocaleUpperCase('es') : 'MENÚ PARA UNA PERSONA';
+    const cardWidth = right - left;
+    const cardPadding = 20;
+    const titleSize = 22;
+    const titleLeading = 28;
+    const extraLeading = 20;
     for (const day of block.days) {
-      const meals = day.recipes.map(recipe => ({
-        recipe,
-        lines: wrap(recipe.name, right - mealX, bodySize),
-        extra: plan.isMonthly && recipe.extras.length
-          ? wrap('Añade ' + recipe.extras.map(item => item.name).join(' y '), right - mealX, 13) : [],
-      }));
-      const height = dayTitleAdvance + estimateAdvance + 21 + meals.reduce((sum, meal) => sum
-        + meal.lines.length * mealLeading
-        + (meal.extra.length ? additionGap + meal.extra.length * additionLeading : 0)
-        + mealGap, 0);
-      if (y - height < bottom) menuPage(true);
-      const dayTitle = 'Día ' + day.number;
-      if (plan.isMonthly) {
-        const labelX = left + bold.widthOfTextAtSize(dayTitle, 20) + 16;
-        page.drawRectangle({ x: labelX, y: y - 3, width: bold.widthOfTextAtSize(day.cost, 11.5) + 16, height: 20, color: cream });
-        page.drawText(day.cost, { x: labelX + 8, y: y + 3, size: 11.5, font: bold, color: blue });
-      }
-      text(dayTitle, { size: 20, font: bold, color: blue, advance: dayTitleAdvance });
-      text(format(day.total) + ' g estimados' + (day.missing ? ' (faltan aprox. ' + format(day.missing) + ' g)' : ''), { color: muted, advance: estimateAdvance });
-      for (const {recipe, lines, extra} of meals) {
-        const top = y + 13;
-        page.drawText(recipe.meal, { x: left, y, size: 14, font: bold, color: blue });
-        drawLines(lines, mealX, y, bodySize, mealLeading, regular, plan.isMonthly ? blue : ink);
-        y -= lines.length * mealLeading;
-        if (plan.isMonthly) links.push({ source: page, target: recipe.id, top, bottom: y + mealLeading - 4 });
-        if (extra.length) {
-          y -= additionGap;
-          drawLines(extra, mealX, y, 13, additionLeading, regular, muted);
-          y -= extra.length * additionLeading;
+      start(dayLabel);
+      heading('Día ' + day.number, 40);
+      if (day.number === block.days[0].number) destinations.set('menu-' + block.number, page);
+      const reference = format(day.total) + ' g de proteína estimada de ' + format(plan.target) + ' g de referencia';
+      text(reference, { color: muted });
+      if (day.missing) text('Faltan aproximadamente ' + format(day.missing) + ' g.', { color: muted });
+      y -= 22;
+
+      const cards = day.recipes.map(recipe => {
+        const lines = wrap(recipe.name, cardWidth - cardPadding * 2, titleSize, bold);
+        const extra = plan.isMonthly && recipe.extras.length
+          ? wrap('Añade ' + recipe.extras.map(item => item.name).join(' y '), cardWidth - cardPadding * 2, 14) : [];
+        const height = 85 + (lines.length - 1) * titleLeading + extra.length * extraLeading;
+        return { recipe, lines, extra, height };
+      });
+      const cardsHeight = cards.reduce((sum, card) => sum + card.height, 0);
+      const gap = Math.max(15, Math.min(24, (y - bottom - cardsHeight) / 2));
+      for (const {recipe, lines, extra, height} of cards) {
+        if (y - height < bottom) {
+          start(dayLabel);
+          heading('Día ' + day.number, 40);
+          y -= 22;
         }
-        y -= mealGap;
+        const cardBottom = y - height;
+        page.drawRectangle({
+          x: left, y: cardBottom, width: cardWidth, height, color: rgb(1, 1, 1), borderColor: rule, borderWidth: 1,
+        });
+        page.drawRectangle({ x: left, y: y - 30, width: cardWidth, height: 30, color: cream });
+        page.drawRectangle({ x: left, y: y - 30, width: 3, height: 30, color: orange });
+        page.drawText(recipe.meal, { x: left + cardPadding, y: y - 20, size: 13, font: bold, color: blue });
+        const titleY = y - 58;
+        drawLines(lines, left + cardPadding, titleY, titleSize, titleLeading, bold, blue);
+        drawLines(extra, left + cardPadding, titleY - (lines.length - 1) * titleLeading - 22, 14, extraLeading, regular, muted);
+        if (plan.isMonthly) links.push({ source: page, target: recipe.id, top: y, bottom: cardBottom });
+        y = cardBottom - gap;
         if (!recipeIndex.has(recipe.id)) recipeIndex.set(recipe.id, {day: day.number, recipe});
         for (const addition of recipe.extras) extraIndex.set(addition.ingredient.ingredient, addition.instruction);
       }
-      paleDivider();
     }
 
     function shoppingPage(continued = false) {
@@ -354,8 +349,9 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   for (const link of links) {
     const target = destinations.get(link.target);
     if (!target) throw new Error('Falta una página enlazada del menú.');
+    const x = link.x ?? left;
     link.source.node.addAnnot(pdf.context.register(pdf.context.obj({
-      Type: 'Annot', Subtype: 'Link', Rect: [left, link.bottom, right, link.top],
+      Type: 'Annot', Subtype: 'Link', Rect: [x, link.bottom, link.width ? x + link.width : right, link.top],
       Border: [0, 0, 0], Dest: [target.ref, PDFName.of('Fit')],
     })));
   }
