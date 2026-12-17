@@ -1,4 +1,5 @@
 import './style.css';
+import { ChevronDown, createElement, ShoppingBasket } from 'lucide';
 import { format, isMonthly, makePlan, menu, product, recipeIngredientLine, summaryLine } from './plan';
 
 function node<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, value?: string, className?: string) {
@@ -25,7 +26,9 @@ const weightField = getElement<HTMLInputElement>('weight');
 const logo = getElement<HTMLImageElement>('brand-logo');
 const targetLine = getElement('target');
 const tabs = getElement('tabs');
-const weeks = getElement('weeks');
+const weeks = getElement<HTMLSelectElement>('weeks');
+const weekName = getElement('week-name');
+const shopping = getElement<HTMLButtonElement>('shopping');
 const content = getElement('content');
 const button = getElement<HTMLButtonElement>('download');
 const notice = getElement('notice');
@@ -39,46 +42,59 @@ if (isMonthly) {
 }
 let plan = makePlan(70);
 let blockIndex = 0;
-let current = 0;
-let panels: string[] = [];
+let dayIndex = 0;
+let showShopping = false;
 let tabButtons: HTMLButtonElement[] = [];
 
-function tabButton(title: string, activate: () => void) {
-  const tab = node('button', title, 'tab');
-  tab.type = 'button';
-  tab.addEventListener('click', activate);
-  return tab;
+if (isMonthly) {
+  const picker = getElement('week-picker');
+  picker.hidden = false;
+  picker.append(createElement(ChevronDown, { 'aria-hidden': 'true' }));
+  weeks.replaceChildren(...plan.blocks.map(block => new Option(block.label)));
+  weeks.addEventListener('change', () => {
+    blockIndex = weeks.selectedIndex;
+    dayIndex = 0;
+    buildDayTabs();
+    render();
+  });
 }
 
-const weekButtons = plan.blocks.map((block, index) => tabButton(block.label, () => {
-  if (blockIndex === index) return;
-  blockIndex = index;
-  current = 0;
-  buildDayTabs();
+shopping.prepend(createElement(ShoppingBasket, { 'aria-hidden': 'true' }));
+shopping.addEventListener('click', () => {
+  showShopping = !showShopping;
   render();
-}));
-if (isMonthly) {
-  weeks.hidden = false;
-  weeks.append(...weekButtons);
-}
+});
 
 function buildDayTabs() {
-  panels = [...plan.blocks[blockIndex].days.map(day => 'Día ' + day.number), 'Mi súper'];
-  tabButtons = panels.map((title, index) => tabButton(title, () => { current = index; render(); }));
+  const block = plan.blocks[blockIndex];
+  weekName.textContent = block.label;
+  tabButtons = block.days.map((day, index) => {
+    const tab = node('button', String(day.number), 'tab');
+    tab.type = 'button';
+    tab.setAttribute('aria-label', 'Día ' + day.number);
+    tab.setAttribute('aria-controls', 'content');
+    tab.addEventListener('click', () => {
+      dayIndex = index;
+      showShopping = false;
+      render();
+    });
+    return tab;
+  });
   tabs.replaceChildren(...tabButtons);
 }
 
 function render() {
-  targetLine.textContent = 'Menú de ' + format(plan.weight) + ' kg · Referencia diaria ' + format(plan.target) + ' g';
+  targetLine.textContent = 'Menú para ' + format(plan.weight) + ' kg con una referencia diaria de ' + format(plan.target) + ' g de proteína';
   const block = plan.blocks[blockIndex];
-  weekButtons.forEach((tab, index) => tab.setAttribute('aria-pressed', String(index === blockIndex)));
-  tabButtons.forEach((tab, index) => tab.setAttribute('aria-pressed', String(index === current)));
-  const heading = node('h2', panels[current]);
+  const day = block.days[dayIndex];
+  shopping.setAttribute('aria-pressed', String(showShopping));
+  tabButtons.forEach((tab, index) => tab.setAttribute('aria-pressed', String(!showShopping && index === dayIndex)));
+  const heading = node('h2', showShopping ? 'Mi súper' : 'Menú del día ' + day.number);
   heading.id = 'view-heading';
   const intro = node('div', undefined, 'dayhead');
   intro.append(heading);
   content.replaceChildren(intro);
-  if (current === block.days.length) {
+  if (showShopping) {
     const first = block.days[0].number;
     const last = block.days.at(-1)?.number;
     const period = plan.isDemo ? 'los dos días de muestra' : 'los días ' + first + ' a ' + last;
@@ -92,13 +108,11 @@ function render() {
     content.append(grid);
     return;
   }
-  const day = block.days[current];
-  if (isMonthly) intro.append(node('p', block.label + ' · ' + (day.cost === 'Económico' ? 'Día económico' : 'Día de mayor costo')));
   intro.append(node('p', summaryLine(day, plan)));
   const grid = node('div', undefined, 'meals');
   for (const recipe of day.recipes) {
     const card = node('article', undefined, 'meal');
-    card.append(node('span', recipe.meal, 'meal-name'), node('h3', recipe.name), node('p', recipe.time + ' aprox. · 1 porción'));
+    card.append(node('span', recipe.meal, 'meal-name'), node('h3', recipe.name), node('p', recipe.time + ' aprox. para 1 porción'));
     if (recipe.extras.length) {
       card.append(node('p', 'Añade ' + recipe.extras.map(item => item.name).join(' y '), 'add'));
     }

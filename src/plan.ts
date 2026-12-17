@@ -105,6 +105,9 @@ export function recipeIngredientLine(item: Ingredient): string {
 }
 
 export function summaryLine(day: Plan['blocks'][number]['days'][number], plan: Plan) {
-  const status = day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ' · Alcanza la referencia';
-  return format(day.total) + ' g de proteína estimada de ' + format(plan.target) + ' g' + status;
+  const estimate = format(day.total) + ' g de proteína estimada';
+  const target = format(plan.target) + ' g';
+  return day.missing
+    ? 'Con ' + estimate + ' faltan unos ' + format(day.missing) + ' g para llegar a ' + target
+    : 'Con ' + estimate + ' alcanzas la referencia de ' + target;
 }
