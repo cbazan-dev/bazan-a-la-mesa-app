@@ -1,5 +1,5 @@
 import rawMenu from '@menu';
-import { shoppingAmount } from './shopping';
+import { shoppingLine } from './shopping';
 
 type Ingredient = { ingredient: string; measure: string; referenceQuantity: number };
 type Addition = { recipeId: string; name: string; ingredient: Ingredient & { proteinG: number }; instruction: string };
@@ -55,7 +55,7 @@ export function makePlan(weight: number) {
     name: groupNames[group] ?? group,
     items: [...shopping].filter(([key]) => menu.catalog[key].group === group)
       .sort(([a], [b]) => menu.catalog[a].name.localeCompare(menu.catalog[b].name, 'es'))
-      .map(([key, amount]) => ({ name: ingredientName(key), amount: shoppingAmount(key, amount) })),
+      .map(([key, amount]) => shoppingLine(key, amount, ingredientName(key).toLocaleLowerCase('es'))),
     }));
     return { number, label, days: blockDays, shoppingGroups };
   });
@@ -67,10 +67,41 @@ export type Plan = ReturnType<typeof makePlan>;
 const ingredientNames: Record<string, string> = {
   bollo: 'Bollo de maíz', pollo: 'Pechuga de pollo sin piel ni hueso',
   pescado: 'Filete de tilapia', sardina: 'Sardinas escurridas', name: 'Ñame pelado',
+  yogur: 'Yogur natural pasteurizado sin azúcar',
 };
 
 export function ingredientName(key: string) {
   return ingredientNames[key] ?? menu.catalog[key].name;
+}
+
+const completeMeasures = new Set([
+  'harina', 'huevo', 'tomate', 'cebolla', 'guineo', 'bollo', 'tortillaWrap',
+  'frijoles', 'aguacate', 'aji', 'pepino', 'lentejas', 'zanahoria', 'papa', 'garbanzos',
+]);
+const cuts: Record<string, string> = {
+  queso: 'desmenuzado', papaya: 'picada', pina: 'picada', melon: 'picado',
+  repollo: 'en tiras', yuca: 'en cubos', name: 'en cubos', zapallo: 'en cubos',
+};
+
+export function recipeIngredientLine(item: Ingredient): string {
+  const key = item.ingredient;
+  const measure = item.measure;
+  const name = ingredientName(key).toLocaleLowerCase('es');
+  if (completeMeasures.has(key)) return measure;
+  if (key === 'platanoM' || key === 'platanoV') {
+    return measure.replace('plátano mediano', key === 'platanoM' ? 'plátano maduro mediano' : 'plátano verde mediano');
+  }
+  if (key === 'atun' || key === 'sardina') {
+    const canned = key === 'atun' ? 'atún en agua' : 'sardinas';
+    return measure.replace('lata chica escurrida', 'lata chica de ' + canned + ', escurrida');
+  }
+  if (key === 'ajo') return measure.replace(/dientes?$/, measure === '1 diente' ? 'diente de ajo' : 'dientes de ajo');
+  if (key === 'culantro') return measure + ' de culantro';
+  if (measure.includes(' de libra')) return measure.replace(' de libra', ' de libra de ' + name);
+  const quantity = measure.replace(/ (desmenuzada|picada|en tiras|en cubos)$/, '')
+    .replace(/^(1 [¼½¾]) taza$/, '$1 tazas')
+    .replace(/^([¼½¾]) taza\b/, '$1 de taza');
+  return quantity + ' de ' + name + (cuts[key] ? ' ' + cuts[key] : '');
 }
 
 export function summaryLine(day: Plan['blocks'][number]['days'][number], plan: Plan) {

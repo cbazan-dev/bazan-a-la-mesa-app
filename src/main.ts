@@ -1,5 +1,5 @@
 import './style.css';
-import { format, ingredientName, isMonthly, makePlan, menu, product, summaryLine } from './plan';
+import { format, isMonthly, makePlan, menu, product, recipeIngredientLine, summaryLine } from './plan';
 
 function node<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, value?: string, className?: string) {
   const element = document.createElement(tag);
@@ -86,7 +86,7 @@ function render() {
     const grid = node('div', undefined, 'shopping');
     for (const group of block.shoppingGroups.filter(group => group.items.length)) {
       const card = node('article', undefined, 'purchase');
-      card.append(node('h3', group.name), list('ul', group.items.map(item => item.name + ' · ' + item.amount)));
+      card.append(node('h3', group.name), list('ul', group.items));
       grid.append(card);
     }
     content.append(grid);
@@ -106,7 +106,7 @@ function render() {
     const disclosure = node('summary', 'Ver receta');
     disclosure.setAttribute('aria-label', 'Ver receta de ' + recipe.name);
     detail.append(disclosure, node('h4', 'Ingredientes'),
-      list('ul', recipe.ingredients.map(item => ingredientName(item.ingredient) + ' · ' + item.measure)),
+      list('ul', recipe.ingredients.map(recipeIngredientLine)),
       node('h4', 'Preparación'), list('ol', recipe.steps));
     if (recipe.tip) detail.append(node('h4', 'Consejo'), node('p', recipe.tip));
     if (recipe.extras.length) {

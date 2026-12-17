@@ -1,13 +1,16 @@
 import {
   PDFDocument, PDFHexString, PDFName, PDFStream, StandardFonts, rgb, type PDFPage,
 } from 'pdf-lib';
-import { format, ingredientName, product, type Plan } from './plan';
+import { format, ingredientName, product, recipeIngredientLine, type Plan } from './plan';
 
 // Standard PDF fonts handle Spanish. Spell out fractions outside their character set.
 function pdfText(value: string) {
   const fractions: Record<string, string> = { '⅛':'1/8', '⅜':'3/8', '⅝':'5/8', '⅞':'7/8' };
   return value.replace(/[⅛⅜⅝⅞]/g, fraction => fractions[fraction]).replace(/[–—]/g, '-');
 }
+
+const quantityPart = String.raw`(?:\d+(?:[.,]\d+)?(?: [⅛¼⅜½⅝¾⅞])?|[⅛¼⅜½⅝¾⅞])(?: (?:de )?(?:tazas?|cucharaditas?|cucharadas?|botellas?|latas?|libras?|pizcas?|rebanadas?|dientes?|hojas?))?`;
+const leadingQuantity = new RegExp(`^${quantityPart}(?: \\+ ${quantityPart})*(?= |$)`);
 
 export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const pdf = await PDFDocument.create();
@@ -19,6 +22,8 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const coverFont = await pdf.embedFont(StandardFonts.HelveticaBoldOblique);
   const blue = rgb(18 / 255, 58 / 255, 150 / 255);
   const cream = rgb(1, 244 / 255, 223 / 255);
+  const paper = rgb(1, 252 / 255, 246 / 255);
+  const rule = rgb(233 / 255, 220 / 255, 195 / 255);
   const orange = rgb(1, 118 / 255, 43 / 255);
   const ink = rgb(31 / 255, 46 / 255, 72 / 255);
   const muted = rgb(70 / 255, 85 / 255, 112 / 255);
@@ -44,7 +49,8 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   const columnWidth = (right - left - gutter) / 2;
   const bodySize = 15;
   const leading = 21;
-  let y = 703;
+  const sectionAdvance = 44;
+  let y = 690;
   const logoScale = (width: number) => logo.scale(width / logo.width);
   const destinations = new Map<string, PDFPage>();
   const links: { source: PDFPage; target: string; top: number; bottom: number }[] = [];
@@ -75,23 +81,24 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
 
   function start(label: string) {
     page = pdf.addPage([612, 792]);
-    page.drawRectangle({ x: 0, y: 733, width: 612, height: 59, color: cream });
-    page.drawImage(logo, { x: 39, y: 734, ...logoScale(55) });
-    page.drawRectangle({ x: 50, y: 732, width: 512, height: 1, color: blue });
-    page.drawRectangle({ x: 50, y: 732, width: 32, height: 2, color: orange });
-    page.drawRectangle({ x: 50, y: 47, width: 512, height: 1, color: cream });
-    const pageNumber = String(pdf.getPageCount());
-    page.drawText(pageNumber, { x: 562 - bold.widthOfTextAtSize(pageNumber, 10), y: 29, size: 10, font: bold, color: blue });
-    y = 703;
-    text(label, { size: 12, font: bold, color: blue, advance: 28 });
+    page.drawRectangle({ x: 0, y: 0, width: 612, height: 792, color: paper });
+    page.drawImage(logo, { x: left - 12, y: 718, ...logoScale(60) });
+    page.drawRectangle({ x: left, y: 718, width: right - left, height: 1, color: rule });
+    page.drawRectangle({ x: left, y: 44, width: right - left, height: 1, color: rule });
+    page.drawText('Bazán A la Mesa', { x: left, y: 28, size: 10, font: bold, color: blue });
+    const pageNumber = String(pdf.getPageCount()).padStart(2, '0');
+    page.drawText(pageNumber, { x: right - bold.widthOfTextAtSize(pageNumber, 10), y: 28, size: 10, font: bold, color: blue });
+    y = 690;
+    text(label, { size: 11.5, font: bold, color: blue, advance: 55 });
   }
 
-  function wrap(value: string, width: number, size: number, font = regular) {
+  function wrap(value: string, width: number, size: number, font = regular, firstInset = 0) {
     const rows: string[] = [];
     let row = '';
     for (const word of pdfText(value).split(/\s+/)) {
       const candidate = row ? row + ' ' + word : word;
-      if (row && font.widthOfTextAtSize(candidate, size) > width) {
+      const rowWidth = rows.length ? width : width - firstInset;
+      if ((row || (!rows.length && firstInset)) && font.widthOfTextAtSize(candidate, size) > rowWidth) {
         rows.push(row);
         row = word;
       } else row = candidate;
@@ -116,48 +123,46 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     links.push({ source: page, target, top, bottom: y + leading - 4 });
   }
 
-  function heading(title: string) {
-    text(title, { size: 30, font: bold, color: blue, advance: 36 });
+  function heading(title: string, size = 36) {
+    text(title, { size, font: bold, color: blue, advance: size + 7 });
   }
 
   function section(title: string) {
-    text(title, { size: 19, font: bold, color: blue, advance: 31 });
+    page.drawRectangle({ x: left, y: y - 14, width: right - left, height: 33, color: cream });
+    page.drawRectangle({ x: left, y: y - 14, width: 3, height: 33, color: orange });
+    page.drawText(title, { x: left + 14, y: y - 3, size: 17, font: bold, color: blue });
+    y -= sectionAdvance;
   }
 
   function paleDivider() {
-    page.drawRectangle({ x: left, y: y + 7, width: right - left, height: 1, color: cream });
+    page.drawRectangle({ x: left, y: y + 7, width: right - left, height: 1, color: rule });
     y -= 21;
   }
 
-  type ListedItem = { name: string; amount: string };
-  const shortIngredients: Record<string, string> = {
-    tortillaWrap: 'Tortilla de harina',
-    pollo: 'Pechuga sin piel ni hueso',
-  };
-
-  // Read each row from left to right. Keep the ingredient and its quantity together.
-  function items(entries: ListedItem[], onPage: () => void) {
+  // Read each row from left to right. Keep the complete quantity-first text together.
+  function items(entries: string[], onPage: () => void) {
     const size = 14.5;
     const lineHeight = 18;
     const itemWidth = columnWidth - 15;
     for (let index = 0; index < entries.length; index += 2) {
       const row = entries.slice(index, index + 2).map(item => {
-        const name = wrap(item.name, itemWidth, size, bold);
-        const amount = wrap(item.amount, itemWidth, size);
-        const nameWidth = bold.widthOfTextAtSize(name[0], size);
-        const fitsInline = name.length === 1 && amount.length === 1
-          && nameWidth + 11 + regular.widthOfTextAtSize(amount[0], size) <= itemWidth;
-        return { name, amount, nameWidth, fitsInline };
+        const quantity = item.match(leadingQuantity)?.[0] ?? '';
+        const quantityLines = wrap(quantity, itemWidth, size, bold);
+        const lastQuantityLine = quantityLines.at(-1);
+        const inset = lastQuantityLine ? bold.widthOfTextAtSize(lastQuantityLine + ' ', size) : 0;
+        const lines = wrap(item.slice(quantity.length).trimStart(), itemWidth, size, regular, inset);
+        const extraLines = Math.max(0, quantityLines.length - 1);
+        return { quantityLines, lines, inset, extraLines };
       });
-      const height = Math.max(...row.map(item => item.fitsInline ? 1 : item.name.length + item.amount.length)) * lineHeight + 9;
+      const height = Math.max(...row.map(item => item.extraLines + Math.max(1, item.lines.length))) * lineHeight + 9;
       if (y - height < bottom) onPage();
-      row.forEach((item, i) => {
+      row.forEach(({quantityLines, lines, inset, extraLines}, i) => {
         const x = left + i * (columnWidth + gutter);
+        const labelBaseline = y - extraLines * lineHeight;
         page.drawRectangle({ x, y: y + 4, width: 7, height: 2, color: orange });
-        drawLines(item.name, x + 15, y, size, lineHeight, bold, ink);
-        const amountX = item.fitsInline ? x + 26 + item.nameWidth : x + 15;
-        const amountY = item.fitsInline ? y : y - item.name.length * lineHeight;
-        drawLines(item.amount, amountX, amountY, size, lineHeight, regular, muted);
+        drawLines(quantityLines, x + 15, y, size, lineHeight, bold, blue);
+        if (lines[0]) page.drawText(lines[0], { x: x + 15 + inset, y: labelBaseline, size, font: regular, color: ink });
+        drawLines(lines.slice(1), x + 15, labelBaseline - lineHeight, size, lineHeight);
       });
       y -= height;
     }
@@ -189,32 +194,40 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
   for (const block of plan.blocks) {
     const menuTitle = plan.isMonthly ? block.label : plan.isDemo ? 'Tu menú de muestra' : 'Tu menú de la semana';
     function menuPage(continued = false) {
-      start(continued ? 'MENÚ · CONTINUACIÓN' : 'MENÚ · 1 PERSONA');
+      start(continued ? 'MENÚ · CONTINUACIÓN' : 'MENÚ PARA UNA PERSONA');
       heading(menuTitle);
     }
     menuPage();
     destinations.set('menu-' + block.number, page);
     page.drawRectangle({ x: left, y: y - 12, width: right - left, height: 34, color: cream });
     page.drawRectangle({ x: left, y: y - 12, width: 3, height: 34, color: orange });
-    page.drawText('Referencia diaria de proteína · ' + format(plan.target) + ' g', { x: left + 14, y, size: 15, font: bold, color: blue });
+    const weightLabel = format(plan.weight) + ' kg';
+    page.drawText(weightLabel, { x: left + 14, y, size: 17, font: bold, color: blue });
+    page.drawText('Referencia diaria de proteína ' + format(plan.target) + ' g', {
+      x: left + 34 + bold.widthOfTextAtSize(weightLabel, 17), y: y + 1, size: 14, font: regular, color: ink,
+    });
     y -= 50;
+    const mealX = left + 96;
     for (const day of block.days) {
       const meals = day.recipes.map(recipe => ({
         recipe,
-        name: recipe.meal + ' · ' + recipe.name,
+        lines: wrap(recipe.name, right - mealX, bodySize),
         extra: plan.isMonthly && recipe.extras.length
-          ? 'Añade ' + recipe.extras.map(item => item.name).join(' y ') : '',
+          ? wrap('Añade ' + recipe.extras.map(item => item.name).join(' y '), right - mealX, 13) : [],
       }));
       const height = 71 + meals.reduce((sum, meal) => sum
-        + wrap(meal.name, right - left, bodySize).length * leading
-        + (meal.extra ? wrap(meal.extra, right - left, 13).length * 18 : 0), 0);
+        + meal.lines.length * leading + meal.extra.length * 18, 0);
       if (y - height < bottom) menuPage(true);
       text('Día ' + day.number + (plan.isMonthly ? ' · ' + day.cost : ''), { size: 20, font: bold, color: blue, advance: 26 });
       text(format(day.total) + ' g estimados' + (day.missing ? ' · Faltan aprox. ' + format(day.missing) + ' g' : ''), { color: muted, advance: 24 });
-      for (const {recipe, name, extra} of meals) {
-        if (plan.isMonthly) linkedText(name, recipe.id);
-        else text(name);
-        if (extra) text(extra, { size: 13, color: muted, advance: 18 });
+      for (const {recipe, lines, extra} of meals) {
+        const top = y + 13;
+        page.drawText(recipe.meal, { x: left, y, size: 14, font: bold, color: blue });
+        drawLines(lines, mealX, y, bodySize, leading, regular, plan.isMonthly ? blue : ink);
+        y -= lines.length * leading;
+        if (plan.isMonthly) links.push({ source: page, target: recipe.id, top, bottom: y + leading - 4 });
+        drawLines(extra, mealX, y, 13, 18, regular, muted);
+        y -= extra.length * 18;
         if (!recipeIndex.has(recipe.id)) recipeIndex.set(recipe.id, {day: day.number, recipe});
         for (const addition of recipe.extras) extraIndex.set(addition.ingredient.ingredient, addition.instruction);
       }
@@ -262,10 +275,10 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
       function recipePage(continued = false) {
         const label = (plan.isMonthly ? recipe.id : 'DÍA ' + day) + ' · ' + recipe.meal.toUpperCase();
         start(continued ? label + ' · CONTINUACIÓN' : label);
-        heading(recipe.name);
+        heading(recipe.name, 31);
       }
 
-      function recipeItems(title: string, entries: ListedItem[]) {
+      function recipeItems(title: string, entries: string[]) {
         if (y < bottom + 112) recipePage(true);
         section(title);
         items(entries, () => { recipePage(true); section(title); });
@@ -277,11 +290,9 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
       destinations.set(recipe.id, page);
       text(recipe.time + ' aprox. · 1 porción', { color: muted });
       y -= 17;
-      recipeItems('Ingredientes', recipe.ingredients.map(item => ({
-        name: shortIngredients[item.ingredient] ?? ingredientName(item.ingredient), amount: item.measure,
-      })));
+      recipeItems('Ingredientes', recipe.ingredients.map(recipeIngredientLine));
       const steps = recipe.steps.map(step => wrap(step, right - left - 34, bodySize));
-      const totalStepsHeight = 31 + steps.reduce((sum, rows) => sum + rows.length * leading + 11, 0);
+      const totalStepsHeight = sectionAdvance + steps.reduce((sum, rows) => sum + rows.length * leading + 11, 0);
       if (y - totalStepsHeight < bottom) recipePage(true);
       section('Preparación');
       steps.forEach((rows, index) => {
@@ -294,7 +305,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
         y -= height;
       });
       if (recipe.tip) {
-        const height = 40 + wrap(recipe.tip, right - left, bodySize).length * leading;
+        const height = sectionAdvance + wrap(recipe.tip, right - left, bodySize).length * leading;
         if (y - height < bottom) recipePage(true);
         section('Consejo');
         text(recipe.tip);
@@ -303,7 +314,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
       y -= 8;
       for (const [index, item] of recipe.extras.entries()) {
         const rows = wrap(item.name, right - left, bodySize, bold).length + wrap(item.instruction, right - left, bodySize).length;
-        const continued = y - rows * leading - 40 < bottom;
+        const continued = y - rows * leading - sectionAdvance < bottom;
         if (continued) recipePage(true);
         if (index === 0 || continued) section('Si ajustaste tu menú');
         text(item.name, { font: bold });
