@@ -177,7 +177,7 @@ export async function createPdf(plan: Plan, brandLogo: ArrayBuffer) {
     heading('Cómo usar tu menú');
     text('Elige una semana y toca un plato del menú para abrir su receta.');
     y -= 13;
-    text('Una taza equivale a 240 ml, una cucharada a 15 ml y una cucharadita a 5 ml.');
+    text('Taza de 240 ml, cucharada de 15 ml y cucharadita de 5 ml');
     y -= 13;
     text('La proteína es estimada. La referencia es de 1,5 g por kilo.');
     y -= 18;
