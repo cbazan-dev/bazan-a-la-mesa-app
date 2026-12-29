@@ -1,4 +1,4 @@
-name: Verificar y publicar demo
+name: Verificar y publicar guía mensual
 
 on:
   pull_request:
@@ -19,11 +19,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build:month
       - uses: actions/upload-pages-artifact@v4
         if: ${{ github.ref == 'refs/heads/main' && vars.PUBLISH_GITHUB_PAGES == 'true' }}
         with:
-          path: dist
+          path: dist-month
 
   deploy:
     if: ${{ github.ref == 'refs/heads/main' && vars.PUBLISH_GITHUB_PAGES == 'true' }}
@@ -39,6 +39,6 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - name: Publicar demo
+      - name: Publicar guía mensual
         id: pages
         uses: actions/deploy-pages@v4

@@ -10,7 +10,9 @@ Con Node.js 22.12 o posterior, ejecuta `npm ci` para instalar las dependencias. 
 
 `npm run build` produce en `dist/` la demo con los días 2 y 5. `npm run build:month` deja el menú mensual en `dist-month/`. `npm run build:review` genera una copia mensual en `dist-review/bazan-a-la-mesa-mensual.html` que se puede abrir directamente en el navegador.
 
-Si GitHub Pages está habilitado en este repositorio, el flujo de Actions publica el contenido de `dist/` desde `main`. En una cuenta que use un repositorio público para Pages, copia únicamente el resultado de `dist/` al repositorio de la demo.
+El flujo de Actions verifica el menú mensual con `npm run build:month`. Si GitHub Pages está habilitado en este repositorio con GitHub Actions como origen y la variable `PUBLISH_GITHUB_PAGES` vale `true`, publica el contenido de `dist-month/` desde `main`. Así la publicación incluye los 30 días, las recetas, la lista del súper y el PDF del mes.
+
+La web de la guía se publica en [cbazan-dev.github.io/bazan-a-la-mesa-app](https://cbazan-dev.github.io/bazan-a-la-mesa-app/). El código editable y la publicación se mantienen en este único repositorio, público por decisión del propietario.
 
 ## Datos del menú
 
